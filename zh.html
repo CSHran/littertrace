@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#041c29">
+<title>LitterTrace — 近岸漂浮垃圾溯源</title>
+<meta name="description" content="从上海近岸案例出发，探索无人机、太阳能跟踪船和粒子回溯模型如何帮助寻找海漂垃圾的来源。">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
+</head>
+<body>
+<a class="skip" href="#lab">跳到回溯实验室</a>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="assets/logo.svg" width="45" height="43" alt="">LitterTrace</a>
+<nav id="nav"><a href="#system">技术方案</a><a href="#lab">回溯实验室</a><a href="#evidence">图像验证</a><a href="#pilot">商业试点</a><a href="#team">团队</a></nav>
+<div class="tools"><a class="lang" href="index.html">EN</a>
+<button class="ghost film" data-film><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></svg>观看短片</button>
+<button class="menu" aria-label="导航" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
+</div></header>
+<main>
+<section id="home" class="hero">
+ <div class="visual" aria-hidden="true"><div class="ocean"></div><div class="heroImg" id="heroImg"><img src="assets/media/p1.webp" alt="" fetchpriority="high">
+ <svg class="focus" viewBox="0 0 1672 941"><g fill="none" stroke="#baffef" stroke-width="1.6"><circle cx="1150" cy="539" r="14" fill="#51efca" fill-opacity=".4"/><circle class="ping" cx="1150" cy="539" r="30"/><path d="M1162 552 L1251 645 H1382"/></g><circle cx="1150" cy="539" r="5" fill="white"/><text x="1253" y="684" fill="white" font-size="23" font-weight="600" letter-spacing="2">机载视觉</text></svg></div></div>
+ <div class="wrap heroInner">
+  <div class="headline">
+  <div class="eyeline"><i></i>海洋垃圾智能溯源</div>
+  <h1>跟随漂流轨迹，<br><em>追溯垃圾源头。</em></h1>
+  <p>我们将无人机、太阳能跟踪船与海洋模型结合，帮助海岸管理人员判断，寻找漂浮垃圾的来源该从哪段岸线开始。</p>
+  <div class="ctas"><a class="btn" href="#lab"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>进入回溯实验室</a><a href="#system" class="subcta">了解工作原理</a></div>
+  </div>
+  <div class="heroBottom"><div class="frames" aria-label="概念图集">
+  <button data-shot="1" aria-pressed="true"><img src="assets/media/p1.webp" alt=""><span>空中搜寻</span></button>
+  <button data-shot="5" aria-pressed="false"><img src="assets/media/p5.webp" alt=""><span>旋转船舱</span></button>
+  <button data-shot="3" aria-pressed="false"><img src="assets/media/p3.webp" alt=""><span>太阳能跟踪船</span></button>
+  </div><small class="visualnote">产品概念渲染</small></div>
+ </div>
+</section>
+<section class="intro wrap">
+ <div><div class="eyeline">问题的起点</div>
+ <h2>海滩刚清理完，<br>下一次涨潮呢？</h2></div>
+ <div><p class="lede">防浪堤会截留从几公里外漂来的垃圾。净滩能告诉我们垃圾聚在哪里。下一次排查该从哪里开始？</p>
+ <p>2025 年，上海长江口的一次清理行动清出了约 5 吨垃圾。保洁人员甚至要深入防浪堤内部才能把它们取出来。 <a class="cite" data-ref="1">上海市政府报道</a></p></div>
+</section>
+<section class="wrap system" id="system">
+ <div class="visualBox"><img id="techpic" src="assets/media/p7.webp" alt="无人机相机设计" loading="lazy"><div class="imgcap">产品概念设计</div><button data-film class="roundPlay" aria-label="播放概念短片"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></svg></button></div>
+ <div class="tech"><div class="eyeline">技术方案</div><h2>跟住同一只瓶子。</h2>
+ <p>空瓶和半满的瓶子受风不同。我们想知道，眼前这一个漂浮物究竟怎么走。</p>
+ <div id="steps">
+ <details open data-pic="7"><summary>空中识别目标</summary><p>机载相机向下搜索垃圾。操作员确认目标，记下发现时间、位置和外观。</p></details>
+ <details data-pic="5"><summary>投放一艘跟踪船</summary><p>舵机把机腹开口转到选中的船舱下方。设计共 20 个舱位，预留 1 个，最多装 19 艘。载荷和入水姿态仍需实测。</p></details>
+ <details data-pic="3"><summary>还原瓶子的轨迹</summary><p>太阳能小船间歇推进。拟结合小船 GPS、航向和相机测得的目标方位与距离，推算瓶子的位置，剔除目标不明确的画面。</p></details>
+ <details data-pic="12"><summary>核对浸水时间</summary><p>如果附着物显示瓶子可能已浸水多日，回溯几小时却碰到岸线，就要考虑它是否曾搁浅又重新漂起。小船拍下的特写提供了第二条线索。</p></details>
+ </div></div>
+</section>
+<section class="wrap cad" id="engineering">
+<div class="cadview"><img src="assets/media/cad23.webp" id="cadpic" loading="lazy" alt="早期设计的去壳 CAD 图"><span class="cap">早期机架   /   NX 模型</span></div>
+<div><div class="eyeline">工程验证</div><h2>共用一个开口，<br>一次释放一艘。</h2>
+<p>这组早期 CAD 图展示了设备板、船舱与外壳的相对位置。后续 20 舱位设计通过旋转一块底板来选择舱位。</p>
+<div class="switch" id="cads"><button data-view="23" aria-pressed="true">去壳结构</button><button data-view="21" aria-pressed="false">飞控板布局</button><button data-view="25" aria-pressed="false">整机外壳</button></div>
+<p class="reading"><strong>21 / 21</strong> 个角度读数与指令相符。数字装配从 0° 转到 360°，每次转 18°，包含起止位置。下一步需要做实物投放测试。</p></div></section>
+<section class="lab" id="lab"><div class="wrap">
+<div class="eyeline">回溯实验室   /   中国上海</div>
+<div class="titleline"><h2>先去哪里排查？</h2><div class="seg" id="experiment">
+<button aria-pressed="true">粒子分布</button><button aria-pressed="false">风偏对照</button></div></div>
+<p id="labintro">回放示例 GPS 轨迹，再看 3,000 个粒子向前回溯 12 小时后分布在哪里。</p>
+<div class="console">
+<div class="maparea"><div class="chart"><canvas id="sea" aria-label="上海沿岸漂移互动地图"></canvas>
+ <div class="stamp"><span>31° N</span> 上海近岸</div>
+ <div class="zoom"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="reset" aria-label="复位地图"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M1 12h4m7 7v4m7-11h4"/></svg></button></div>
+ <a data-ref="7" class="osm">© OpenStreetMap contributors</a></div>
+ <div class="transport"><div id="legend"></div><div class="timeline"><button id="replay"></button><input id="slider" aria-label="轨迹回放进度" type="range" min="0" max="1000" value="1000"><output id="clock"></output></div></div></div>
+<div class="readout"><div id="ensemble"><div class="cap">回溯 12 小时  /  2026.11.29</div>
+<label for="places">候选核查点</label><select id="places"></select>
+<div class="big" id="fraction"></div><div id="count"></div>
+<div class="meter"><div></div></div>
+<p>周边的粒子终点提示排查位置，无法确定是谁丢弃了垃圾。</p>
+<dl><dt>示例定位点</dt><dd>25</dd><dt>标记触岸的粒子</dt><dd>158</dd><dt>闭环偏差</dt><dd>21.19 km</dd></dl>
+</div>
+<div id="wind" hidden><div class="cap">配对模拟  /  2026.11.27</div><label for="pair">模拟发现点</label><select id="pair"></select><div class="big" id="dist"></div>
+<div>两个首次触岸点的间距</div><p>只把风偏系数从 0% 改为 1%，同一只瓶子就可能把调查人员带到另一段岸线。</p>
+<dl><dt>配对模拟</dt><dd>25</dd><dt>间距中位数</dt><dd>274 m</dd><dt>间距超过 500 米</dt><dd>10 / 25</dd></dl></div>
+<button class="simple" id="method">了解计算方法</button>
+</div></div>
+<details id="methodtext"><summary>这张图能说明什么？</summary>
+<div class="cols"><p>学生的 OpenDrift 笔记本用示例轨迹比较了 61 个风偏系数，选出 5.3%，技能评分为 0.0891。1,500 个粒子的闭环验证中，质心偏离已知起点 21.19 公里，超出了 3 公里排查半径。</p>
+<p>另一组 3,000 粒子从首个定位点开始回溯。导出数据仅含终点，页面回放的是示例定位轨迹。风偏对照则用 15 分钟步长的 50 条模拟轨迹插值播放，触岸间距反映结果对风偏假设的敏感性。</p></div></details>
+</div></section>
+
+
+
+<section class="wrap evidence" id="evidence">
+<div class="eyeline">图像验证</div>
+<div class="split"><h2>塑料上的附着物<br>能记录时间吗？</h2>
+<p>我们用颜色和纹理探索塑料是否在水里停留了较长时间。选一张样图，先看看算法圈对了地方没有。</p></div>
+<div id="samples" aria-label="测试样图"></div>
+<div class="review">
+<figure><figcaption>原始样图</figcaption><img id="input" alt="待核对原图"></figure>
+<figure><figcaption>检测输出</figcaption><img id="result" alt="学生模型输出"></figure>
+<aside aria-live="polite"><div class="cap" id="caseid"></div>
+<dl><dt>检测置信度</dt><dd id="conf"></dd><dt>附着特征分数</dt><dd id="score"></dd></dl><p id="assessment"></p></aside></div>
+<details><summary>为什么四张图都暂不采信</summary><div class="cols">
+<p>四张图都没通过初始 0.20 的检测阈值。降到 0.04 后得到可检查的区域，但多处偏离目标。分数来自默认 22 °C 条件下的图像规则，无法换算成浸水天数。</p>
+<p>下一步先用人工标注核对检测区域，再用跨季节、不同材料且浸水时间已知的样本验证时间分档。这组样图与上海模拟相互独立。</p></div></details>
+</section>
+<section class="pilot" id="pilot"><div class="wrap">
+<div class="pilotcover"><div><div class="eyeline">拟议试点   /   上海奉贤</div>
+<h2>两个热点，<br>一个问题。</h2>
+<p>在核实线索数量不减少的前提下，专项排查里程能否缩短 20%？</p></div><span class="visualnote">场景示意</span></div>
+<div class="split pitch"><div><div class="eyeline">从模型到现场</div>
+<h3>让下一次排查有据可循。</h3><p>拟邀请海岸管理单位在两处反复出现垃圾的岸段免费试用。在相似潮汐条件下，对照常规排查与模型引导的路线，保留全部规定巡查。</p>
+<button id="download" class="btn">下载现场核查表</button></div>
+<ol><li><b>圈定核查岸段</b>将候选位置、优先级和不确定性一并交给巡查人员。</li>
+<li><b>交叉核实线索</b>核对闸门记录、近期潮汐和同类垃圾，也记录不符合推测的证据。</li>
+<li><b>完成现场记录</b>回收并清点跟踪船，分别记录两条路线的里程和有效线索。</li></ol></div>
+<details><summary>定价方案与试点预算</summary>
+<div class="cols business"><div><p>先向市政团队提供单次调查，再为需要连续监测或具备操作人员的机构和研究团队提供年服务或设备。</p>
+<table><thead><tr><th>方案（元）</th><th>报价</th><th>直接成本</th></tr></thead>
+<tbody><tr><td>单次调查</td><td>5,000</td><td>3,000</td></tr><tr><td>每年四次调查</td><td>20,000</td><td>12,000</td></tr><tr><td>成套设备</td><td>30,000</td><td>15,000</td></tr></tbody></table></div>
+<div><p>原型与试点预算共 30,000 元。系统集成 14,000 元，试验 8,000 元，备件、通信和预备费 8,000 元。</p>
+<p>按售出 10 套设备、签订 5 份年度合同测算，收入为 40 万元，扣除直接成本后、计入间接费用前余 19 万元。均为规划估算，需求和成本仍待验证。</p></div></div></details></div></section>
+<section class="team" id="team"><div class="wrap">
+<div class="eyeline">我们的团队   /   上海</div>
+<div class="teamgrid"><div><h2>我们的出发点，<br>是下一次涨潮。</h2><p>我们是来自上海的两名学生。海滩清理过，垃圾为什么又回来了？一个做无人机，一个研究漂流轨迹，我们决定一起跟住一个漂浮物。</p>
+<p>我们希望帮助一线人员找到值得排查的岸段，让同一片海滩少一些反复清理。我们重视如实呈现不确定性、现场验证预测结果和回收每一艘小船。</p></div>
+<div class="roles"><div><h3>飞行器与跟踪</h3><p>队长有五年无人机学习经历，负责机体、转盘投放机构和小船的 C++ 跟踪定位软件。</p></div>
+<div><h3>海洋建模与实地研究</h3><p>建模负责人研究粒子回溯与生物膜假设，分析用户需求和试点成本。</p></div></div></div>
+<details class="sources"><summary>研究、数据与制作说明</summary>
+<div class="cols"><div>
+<h3>参考资料</h3>
+<a data-ref="0">联合国环境署 · 塑料污染</a>
+<a data-ref="2">上海市政府 · 奉贤海岸管理</a>
+<a data-ref="3">Dagestad et al. (2018) · OpenDrift</a>
+<a data-ref="14">Duncan et al. (2020) · Message in a bottle</a>
+<a data-ref="8">Biofouling · 塑料表面附着研究</a>
+<a data-ref="9">Dussud 等（2018）· 塑料表面定殖</a>
+<a data-ref="5">Open-Meteo · Marine Weather API</a><a data-ref="6">Open-Meteo · Historical Forecast API</a>
+<a data-ref="7">© OpenStreetMap contributors · ODbL</a></div>
+<div><h3>项目资料</h3>
+<p>交互图取自团队的上海海漂垃圾笔记本、海洋塑料检测程序的输出和南汇漂移模拟。地图实验的数据集彼此独立。所示轨迹均为示例或模拟。</p>
+<p>产品画面为概念渲染。无声短片结合设计图、合成画面与 Mixkit 素材，展示计划中的工作流程，尚待外场试验。</p>
+<p>AI 辅助说明 · OpenAI ChatGPT 与 Codex 辅助起草和翻译网页文字、编写代码并制作可视化。概念图含 AI 生成素材。2026 年 12 月。</p></div></div></details>
+</div></section></main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="assets/logo.svg" width="40" height="40" alt="">LitterTrace</a><div>康莱德创新者大会   /   能源与环境</div><a href="#home">返回顶部</a></div></footer>
+<dialog id="film" aria-label="产品短片"><div><span>LitterTrace   /   概念短片</span><button id="close" aria-label="关闭">×</button></div>
+<video controls playsinline muted preload="none" poster="assets/media/p1.webp" src="assets/media/flight.mp4"></video>
+<p>系统工作流程无声演示，含 AI 生成图像与合成画面。</p></dialog>
+<dialog id="full" aria-label="放大看图"><div><span></span><button aria-label="关闭">×</button></div><img alt=""></dialog>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js"></script><script src="controller.js"></script>
+</body></html>
+
