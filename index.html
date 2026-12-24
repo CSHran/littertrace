@@ -5,14 +5,15 @@
 <title>LitterTrace — Marine litter backtracking</title>
 <meta name="description" content="Explore how an aerial drone, solar tracking boats and ocean models could guide a coastal litter investigation in Shanghai.">
 <link rel="icon" href="assets/logo.svg"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
+<link rel="stylesheet" href="voyage.css?v=8">
 </head>
 <body>
 <a class="skip" href="#lab">Skip to trace lab</a>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><img src="assets/logo.svg" width="45" height="43" alt="">LitterTrace</a>
-<nav id="nav"><a href="#system">Technology</a><a href="#lab">Trace lab</a><a href="#evidence">Evidence</a><a href="#pilot">Pilot</a><a href="#team">Team</a></nav>
+<nav id="nav"><a href="#system">Patrol</a><a href="#lab">Trace lab</a><a href="#evidence">Image pairs</a><a href="#pilot">Business</a><a href="#team">Team</a></nav>
 <div class="tools"><a class="lang" href="zh.html">中文</a>
-<button class="ghost film" data-film><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></svg>Watch film</button>
+<button class="ghost patrol-link" data-start aria-label="Start patrol"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></svg>Start patrol</button>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
 </div></header>
 <main>
@@ -28,8 +29,8 @@
   </div>
   <div class="heroBottom"><div class="frames" aria-label="Concept gallery">
   <button data-shot="1" aria-pressed="true"><img src="assets/media/p1.webp" alt=""><span>Aerial survey</span></button>
-  <button data-shot="5" aria-pressed="false"><img src="assets/media/p5.webp" alt=""><span>Rotary bay</span></button>
-  <button data-shot="3" aria-pressed="false"><img src="assets/media/p3.webp" alt=""><span>Solar tracker</span></button>
+  <button data-shot="5" aria-pressed="false"><img src="assets/media/bay.webp" alt=""><span>Rotary bay</span></button>
+  <button data-shot="3" aria-pressed="false"><img src="assets/media/tracker.webp" alt=""><span>Solar tracker</span></button>
   </div><small class="visualnote">Concept visualization</small></div>
  </div>
 </section>
@@ -39,23 +40,32 @@
  <div><p class="lede">A seawall can trap litter that entered the water kilometers away. Cleaning it tells us where the litter collected. Where should the next patrol begin?</p>
  <p>In 2025, one cleanup in the Yangtze estuary removed about five tonnes of debris. The team had to reach inside wave barriers to get it out. <a class="cite" data-ref="1">Shanghai field report</a></p></div>
 </section>
-<section class="wrap system" id="system">
- <div class="visualBox"><img id="techpic" src="assets/media/p7.webp" alt="Drone camera concept" loading="lazy"><div class="imgcap">Product concept</div><button data-film class="roundPlay" aria-label="Play the concept film"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></svg></button></div>
- <div class="tech"><div class="eyeline">The technology</div><h2>Stay with one bottle.</h2>
- <p>An empty bottle and a half-full one catch different amounts of wind. We want to learn how this particular object drifts.</p>
- <div id="steps">
- <details open data-pic="7"><summary>Spot it from the air</summary><p>A downward-facing camera scans for litter. An operator confirms a target and records its position, appearance and time of discovery.</p></details>
- <details data-pic="5"><summary>Release one tracker</summary><p>A servo turns the bottom opening beneath a selected bay. The design has 20 slots, one kept empty, for up to 19 boats. Payload and water entry still need testing.</p></details>
- <details data-pic="3"><summary>Reconstruct the bottle’s path</summary><p>The solar boat uses short bursts of thrust. We would combine its GPS and heading with the camera’s bearing and distance to the bottle, dropping frames where the target is uncertain.</p></details>
- <details data-pic="12"><summary>Check the time in water</summary><p>If growth suggests days in water but a model reaches land in hours, the object may have stranded and refloated. The boat’s close-up offers a second clue.</p></details>
- </div></div>
+<section class="wrap trip" id="system">
+<div class="eyeline">Interactive patrol   /   Case 01</div>
+<div class="voy-head"><h2>Follow one blue cap.</h2><p>Start the patrol to see how the drone finds the bottle, the boat follows it and algae give us a clue about its past.</p></div>
+<div class="deck">
+<div id="monitor" data-frame="0">
+<div class="scene aerial"><img alt="Blue-capped bottle seen from above" src="assets/media/overhead.webp">
+<svg viewBox="0 0 600 330" preserveAspectRatio="none"><g class="cross"><path d="M300 0V126M300 204V330M0 165H190M410 165H600" stroke-dasharray="4 8" opacity=".55"/><circle cx="300" cy="165" r="108" opacity=".4"/></g></svg><i class="beam"></i></div>
+<div class="scene rotary" hidden><div class="indexer"><img alt="Radial boat bays from our concept design" src="assets/media/bay.webp">
+<svg viewBox="0 0 300 300"><g class="sector"><path d="M144 115 129 18 Q150 14 171 18L156 115Z" fill="#69ffcd5e" stroke="#8effda" stroke-width="2"/><circle cx="150" cy="150" r="34" stroke-dasharray="4 5"/></g></svg></div>
+<svg viewBox="0 0 600 330" class="drop"><path d="M409 110H495V208" stroke-dasharray="3 6"/><path d="M479 192L495 209 511 192"/><g class="launch"><path d="M464 226h61l-10 14h-40Z" fill="currentColor"/><path d="M457 249q9 -7 18 0t18 0 18 0 18 0"/></g></svg></div>
+<div class="scene follow" hidden><img alt="Solar boat approaching the bottle" src="assets/media/tracker.webp">
+<svg viewBox="0 0 600 330" preserveAspectRatio="none"><path d="M180 162L341 148" class="range" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="180" cy="162" r="6" fill="currentColor"/><circle class="signal" cx="180" cy="162" r="12"/><circle cx="341" cy="148" r="6" fill="#ffc371" stroke="#ffc371"/><path d="M180 162 96 90H36M341 148 398 240H490" opacity=".85"/><text x="36" y="80">Boat GPS</text><text x="400" y="262">Bottle</text></svg></div>
+<div class="scene algae" hidden><img alt="Growth along the bottle's waterline" src="assets/media/side-bottle.webp">
+<svg viewBox="0 0 600 330" preserveAspectRatio="none"><defs><clipPath id="sweep"><rect width="600" height="330" id="wipe"/></clipPath></defs>
+<g clip-path="url(#sweep)"><path fill="#37fbd898" stroke-width="1" d="M78 164l9 -19 14 -7 -3 21 12 -6 -4 21 17 -5 9 20 24 -6 24 8 16 -4 10 9 12 -14 11 8 14 -10 20 8 12 -4 18 6 25 -14 11 10 27 -6 19 -11 12 3 18 -8 19 0 22 -12 14 4 -7 17 -23 10 -19 4 -34 3 -49 13 -85 3 -45 -2 -51 0 -36 -9 -14 -8Z"/></g></svg><i class="beam"></i></div>
+<div class="scene result" hidden><div class="clockface"><div class="cap">Estimated total immersion</div><strong id="totalTime">≈ 10 days</strong><div class="days" aria-hidden="true"></div>
+<div class="shorttime"><b>A few hours</b><span>to the first shoreline contact in reverse</span></div></div></div>
+<div class="topline"><span><i></i>Simulation</span><span id="frameNo">01 / 05</span></div>
+<span id="viewName"></span>
+</div>
+<div class="brief"><div id="stepsNew" role="group" aria-label="Patrol stages">
+<button>Find</button><button>Deploy</button><button>Track</button><button>Scan</button><button>Estimate</button></div>
+<div class="stepnote" aria-live="polite" aria-atomic="true"><h3 id="stepTitle"></h3><p id="explain"></p></div>
+<div class="go"><button class="btn" id="patrol"></button><button id="nextFrame">Next step <span>→</span></button><a href="#lab" hidden id="toLab">Trace the path →</a></div></div>
+</div>
 </section>
-<section class="wrap cad" id="engineering">
-<div class="cadview"><img src="assets/media/cad23.webp" id="cadpic" loading="lazy" alt="Earlier CAD model with the cover removed"><span class="cap">Earlier airframe   /   NX CAD</span></div>
-<div><div class="eyeline">Engineering check</div><h2>One opening.<br>One boat at a time.</h2>
-<p>The early CAD views show how the deck, boats and outer shell fit together. The later 20-slot design uses one rotating bottom plate to select a bay.</p>
-<div class="switch" id="cads"><button data-view="23" aria-pressed="true">Open body</button><button data-view="21" aria-pressed="false">Flight deck</button><button data-view="25" aria-pressed="false">Outer shell</button></div>
-<p class="reading"><strong>21 of 21</strong> angle readings matched the commands in a digital assembly check, stepping from 0° to 360° in 18° increments. A physical release test comes next.</p></div></section>
 <section class="lab" id="lab"><div class="wrap">
 <div class="eyeline">Trace lab   /   Shanghai, China</div>
 <div class="titleline"><h2>Where would you look first?</h2><div class="seg" id="experiment">
@@ -82,67 +92,66 @@
 <details id="methodtext"><summary>How far can we trust the map?</summary>
 <div class="cols"><p>The student OpenDrift notebook tested 61 wind factors against an example track. It selected 5.3% with a skill score of 0.0891. In a 1,500-particle return test, the mean position missed the known start by 21.19 km. That exceeds the 3 km search radius.</p>
 <p>The separate 3,000-particle run starts at the first GPS fix. Only endpoints were exported. Playback follows the example track. The wind experiment replays 50 simulated trajectories at 15-minute intervals, interpolated between steps. The separation measures sensitivity to wind assumptions.</p></div></details>
+<div class="benchmark">
+<div><div class="cap">Nanhui　/　Separate team simulation</div><h3>How close to the known start?</h3>
+<p>In the team’s pitch example, adding boat observations reduced the estimated distance from the known start. This comparison uses a different run from the map above and still needs field testing.</p></div>
+<div class="bars"><div><span>Currents and tides</span><b>≈ 10 km</b></div><div><span>With boat tracking</span><b>≈ 2 km</b></div></div></div>
+
 </div></section>
-
-
-
-<section class="wrap evidence" id="evidence">
-<div class="eyeline">Image evidence</div>
-<div class="split"><h2>Can growth on plastic tell time?</h2>
-<p>We tested whether color and texture could flag longer exposure to water. Select a sample and check the highlighted region before you trust the score.</p></div>
-<div id="samples" aria-label="Test images"></div>
-<div class="review">
-<figure><figcaption>Original image</figcaption><img id="input" alt="Original image under review"></figure>
-<figure><figcaption>Detector output</figcaption><img id="result" alt="Student model output"></figure>
-<aside aria-live="polite"><div class="cap" id="caseid"></div>
-<dl><dt>Detection confidence</dt><dd id="conf"></dd><dt>Growth proxy score</dt><dd id="score"></dd></dl><p id="assessment"></p></aside></div>
-<details><summary>Why we held back all four predictions</summary><div class="cols">
-<p>None cleared our initial detection threshold of 0.20. Lowering it to 0.04 returned regions we could inspect, but several missed the object. The score uses visual rules under a default 22 °C assumption. It cannot measure days in water.</p>
-<p>We will first verify each mask against hand labels. Then we need dated samples across seasons and materials to test broad time bands. These images are independent of the Shanghai simulation.</p></div></details>
+<section class="wrap pairs" id="evidence">
+<div class="eyeline">Image comparison   /   04 objects</div>
+<div class="voy-head"><h2>What can the boat see?</h2>
+<p>A drone can spot a piece of litter. From the waterline, a boat can see where algae have taken hold. Switch objects to compare the two views.</p></div>
+<div id="objects" role="group" aria-label="Select an object">
+<button aria-pressed="true">Blue-cap bottle</button><button aria-pressed="false">Fishing float</button><button aria-pressed="false">Takeaway cup</button><button aria-pressed="false">Plastic canister</button></div>
+<div class="pairgrid">
+<button class="enlarge"><img id="above" src="assets/media/air-bottle.webp" alt="Bottle seen from above" loading="lazy"><span>01　Drone · overhead</span><b aria-hidden="true">↗</b></button>
+<button class="enlarge"><img id="beside" src="assets/media/side-bottle.webp" alt="Bottle at the waterline" loading="lazy"><span>02　Boat · waterline</span><b aria-hidden="true">↗</b></button>
+</div>
+<div class="finding" aria-live="polite"><div><small class="cap">Total immersion estimate</small><strong id="age"></strong></div>
+<div><h3 id="growth"></h3><p id="observation"></p></div>
+<div class="limit"><b id="origin"></b><p>These are illustrative day estimates. A calibrated model would also need water temperature, water quality and samples of known age.</p></div></div>
 </section>
-<section class="pilot" id="pilot"><div class="wrap">
-<div class="pilotcover"><div><div class="eyeline">Proposed pilot   /   Fengxian, Shanghai</div>
-<h2>Two hotspots.<br>One question.</h2>
-<p>Can we cut the distance traveled on targeted investigations by 20% while finding at least as many verified leads?</p></div><span class="visualnote">Concept image</span></div>
-<div class="split pitch"><div><div class="eyeline">From model to field</div>
-<h3>Give the next patrol a starting point.</h3><p>We propose a free trial with coastal managers at two recurring litter hotspots. Compare the usual search route with a model-guided route under similar tides. Keep all mandatory patrols in place.</p>
-<button id="download" class="btn">Download field checklist</button></div>
-<ol><li><b>Map the search area</b>Share a ranked map and its uncertainty with the patrol lead.</li>
-<li><b>Check the clues</b>Compare sluice logs, recent tides and matching debris. Record contradictory evidence too.</li>
-<li><b>Close the field record</b>Recover every tracker. Log distance and verified leads for both routes.</li></ol></div>
-<details><summary>Proposed pricing and pilot budget</summary>
-<div class="cols business"><div><p>Start with surveys for municipal teams. Offer repeat monitoring or equipment to agencies and research groups with their own operators.</p>
-<table><thead><tr><th>Offer (CNY)</th><th>Price</th><th>Direct cost</th></tr></thead>
-<tbody><tr><td>One survey</td><td>5,000</td><td>3,000</td></tr><tr><td>Four surveys / year</td><td>20,000</td><td>12,000</td></tr><tr><td>Equipment kit</td><td>30,000</td><td>15,000</td></tr></tbody></table></div>
-<div><p>A CNY 30,000 prototype and pilot budget sets aside 14,000 for integration, 8,000 for trials and 8,000 for spares, communications and contingencies.</p>
-<p>In one sales scenario, ten kits and five annual contracts would bring in CNY 400,000, leaving CNY 190,000 before overhead. All figures are planning estimates. We have yet to validate demand and costs.</p></div></div></details></div></section>
+<section id="pilot" class="plan"><div class="wrap">
+<div class="eyeline">Business model   /   Proposed pricing in CNY</div>
+<div class="voy-head"><h2>What would a coastal team buy?</h2><p>A crew facing a fresh accumulation needs a search map. A district with recurring litter needs to know how those patterns change with the seasons.</p></div>
+<div class="plans"><div class="package"><img src="assets/media/kit.webp" alt="Drone and tracking boats in a carrying case" loading="lazy"><span>Equipment concept</span></div>
+<div class="prices">
+<div><div><h3>Equipment kit</h3><p>A drone and solar boats for teams that fly their own missions.</p></div><strong>¥30,000<small>per kit</small></strong></div>
+<div><div><h3>Single survey</h3><p>A map of likely sources and a checklist for the next patrol.</p></div><strong>¥5,000<small>per survey</small></strong></div>
+<div><div><h3>Annual monitoring</h3><p>Four quarterly surveys with updated maps and a comparison of seasonal changes.</p></div><strong>¥20,000<small>per year</small></strong></div>
+</div></div></div></section>
+<section class="wrap nextplan">
+<div class="eyeline">Roadmap   /   From Shanghai to the coast</div>
+<div class="voy-head"><h2>Start in Fengxian.</h2>
+<p>Fengxian’s main seawall stretches <a class="cite" data-ref="2">41.06 km</a>. We propose a free trial at two recurring hotspots to test whether crews can spend less time searching.</p></div>
+<div class="milestones">
+<article><b>01</b><h3>Check a known route</h3><p>Launch a recoverable test object from a recorded position. Compare the predicted source with that position across tides, then recover the object and boat.</p></article>
+<article><b>02</b><h3>Compare two patrols</h3><p>Aim for 20% less targeted search distance with at least as many verified leads. Keep all mandatory patrols in place.</p>
+<button id="download" class="simple">Field checklist ↓ CSV</button></article>
+<article><b>03</b><h3>Expand across the delta</h3><p>If the pilot meets its targets, test quarterly monitoring with port operators and coastal parks. Recalibrate for each new shoreline.</p></article>
+</div>
+<div class="scenario"><div><div class="cap">Annual subscription scenario</div>
+<h3>How many bays would subscribe?</h3>
+<p>China aims to include <a class="cite" data-ref="12">283 bays by 2035</a> in its Beautiful Bays initiative. Try one annual contract per participating bay.</p>
+<div class="formula"><label for="bays"><strong id="nBays">283</strong> bays</label> × ¥20,000</div>
+<input type="range" id="bays" min="0" max="283" value="283" step="1">
+<div class="scale"><span>0</span><span>283</span></div>
+<output id="revenue" for="bays">¥5,660,000</output>
+<small>Hypothetical annual revenue before costs. Actual demand remains untested.</small></div>
+<figure><img loading="lazy" src="assets/media/shoreline.webp" alt="Selected bays along China's coast"><figcaption>Selected bays · illustrative map　/　GeoNames · DataV</figcaption></figure></div>
+</section>
 <section class="team" id="team"><div class="wrap">
-<div class="eyeline">Our team   /   Shanghai</div>
-<div class="teamgrid"><div><h2>We started with the next tide.</h2><p>We’re two students in Shanghai. We kept wondering why litter returns to a beach after a cleanup. One of us builds drones. The other studies drift. We decided to follow a single object together.</p>
-<p>Our mission is to help local teams find where to investigate. We want a coast where fewer beaches need the same cleanup twice. That means sharing uncertainty, checking predictions in the field and bringing every boat home.</p></div>
-<div class="roles"><div><h3>Aircraft & tracking</h3><p>Our captain brings five years of drone study to the airframe, rotary release and C++ tracking and positioning software.</p></div>
-<div><h3>Ocean modeling & field research</h3><p>Our modeling lead works on particle tracking, the biofilm hypothesis, customer needs and pilot economics.</p></div></div></div>
-<details class="sources"><summary>Research, data and credits</summary>
-<div class="cols"><div>
-<h3>Research</h3>
-<a data-ref="0">UNEP · Plastic pollution</a>
-<a data-ref="2">Shanghai · Fengxian coastal management</a>
-<a data-ref="3">Dagestad et al. (2018) · OpenDrift</a>
-<a data-ref="14">Duncan et al. (2020) · Message in a bottle</a>
-<a data-ref="8">Biofouling · Growth on plastics</a>
-<a data-ref="9">Dussud et al. (2018) · Plastic colonization</a>
-<a data-ref="5">Open-Meteo · Marine Weather API</a><a data-ref="6">Open-Meteo · Historical Forecast API</a>
-<a data-ref="7">© OpenStreetMap contributors · ODbL</a></div>
-<div><h3>Project materials</h3>
-<p>The interactive figures draw on the team’s Shanghai debris notebook, ocean plastic detector outputs and Nanhui drift simulations. The two map experiments use separate datasets. All routes shown here are examples or simulations.</p>
-<p>Hardware visuals are concept renderings. The silent film combines design studies, compositing and stock footage from Mixkit. It illustrates the intended workflow before field trials.</p>
-<p>AI assistance · OpenAI ChatGPT and Codex helped draft and translate web copy, write code and prepare visualizations. Concept images include AI-generated material. December 2026.</p></div></div></details>
-</div></section></main>
+<div class="eyeline">Team</div>
+<div class="teamgrid"><div><h2>Meet LitterTrace.</h2>
+<p>We’re two students from Shanghai. One of us builds the aircraft and tracking boats. The other studies the water they travel through. Together we’re learning how to follow a piece of litter back to shore.</p></div>
+<div class="roles"><div><h3>Team captain · Engineering</h3><p>Five years of drone experience inform the airframe, rotary release mechanism and C++ tracking software.</p></div>
+<div><h3>Environmental modeling lead</h3><p>Studies particle drift, algal growth and immersion time, and plans how patrol teams could test the results.</p></div></div></div>
+</div></section>
+</main>
+
 <footer><div class="wrap"><a class="brand" href="#home"><img src="assets/logo.svg" width="40" height="40" alt="">LitterTrace</a><div>Conrad Challenge   /   Energy & Environment</div><a href="#home">Back to top</a></div></footer>
-<dialog id="film" aria-label="Product film"><div><span>LitterTrace   /   Concept film</span><button id="close" aria-label="Close">×</button></div>
-<video controls playsinline muted preload="none" poster="assets/media/p1.webp" src="assets/media/flight.mp4"></video>
-<p>Silent visualization of the proposed system. Includes AI-generated imagery and composited footage.</p></dialog>
 <dialog id="full" aria-label="Image viewer"><div><span></span><button aria-label="Close">×</button></div><img alt=""></dialog>
-<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js"></script><script src="controller.js"></script>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=8"></script><script src="controller.js"></script>
 </body></html>
 
