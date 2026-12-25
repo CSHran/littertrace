@@ -5,7 +5,7 @@
 <title>LitterTrace — Marine litter backtracking</title>
 <meta name="description" content="Explore how an aerial drone, solar tracking boats and ocean models could guide a coastal litter investigation in Shanghai.">
 <link rel="icon" href="assets/logo.svg"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
-<link rel="stylesheet" href="voyage.css?v=8">
+<link rel="stylesheet" href="voyage.css?v=9">
 </head>
 <body>
 <a class="skip" href="#lab">Skip to trace lab</a>
@@ -41,31 +41,46 @@
  <p>In 2025, one cleanup in the Yangtze estuary removed about five tonnes of debris. The team had to reach inside wave barriers to get it out. <a class="cite" data-ref="1">Shanghai field report</a></p></div>
 </section>
 <section class="wrap trip" id="system">
-<div class="eyeline">Interactive patrol   /   Case 01</div>
-<div class="voy-head"><h2>Follow one blue cap.</h2><p>Start the patrol to see how the drone finds the bottle, the boat follows it and algae give us a clue about its past.</p></div>
-<div class="deck">
-<div id="monitor" data-frame="0">
-<div class="scene aerial"><img alt="Blue-capped bottle seen from above" src="assets/media/overhead.webp">
-<svg viewBox="0 0 600 330" preserveAspectRatio="none"><g class="cross"><path d="M300 0V126M300 204V330M0 165H190M410 165H600" stroke-dasharray="4 8" opacity=".55"/><circle cx="300" cy="165" r="108" opacity=".4"/></g></svg><i class="beam"></i></div>
-<div class="scene rotary" hidden><div class="indexer"><img alt="Radial boat bays from our concept design" src="assets/media/bay.webp">
-<svg viewBox="0 0 300 300"><g class="sector"><path d="M144 115 129 18 Q150 14 171 18L156 115Z" fill="#69ffcd5e" stroke="#8effda" stroke-width="2"/><circle cx="150" cy="150" r="34" stroke-dasharray="4 5"/></g></svg></div>
-<svg viewBox="0 0 600 330" class="drop"><path d="M409 110H495V208" stroke-dasharray="3 6"/><path d="M479 192L495 209 511 192"/><g class="launch"><path d="M464 226h61l-10 14h-40Z" fill="currentColor"/><path d="M457 249q9 -7 18 0t18 0 18 0 18 0"/></g></svg></div>
-<div class="scene follow" hidden><img alt="Solar boat approaching the bottle" src="assets/media/tracker.webp">
-<svg viewBox="0 0 600 330" preserveAspectRatio="none"><path d="M180 162L341 148" class="range" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="180" cy="162" r="6" fill="currentColor"/><circle class="signal" cx="180" cy="162" r="12"/><circle cx="341" cy="148" r="6" fill="#ffc371" stroke="#ffc371"/><path d="M180 162 96 90H36M341 148 398 240H490" opacity=".85"/><text x="36" y="80">Boat GPS</text><text x="400" y="262">Bottle</text></svg></div>
-<div class="scene algae" hidden><img alt="Growth along the bottle's waterline" src="assets/media/side-bottle.webp">
-<svg viewBox="0 0 600 330" preserveAspectRatio="none"><defs><clipPath id="sweep"><rect width="600" height="330" id="wipe"/></clipPath></defs>
-<g clip-path="url(#sweep)"><path fill="#37fbd898" stroke-width="1" d="M78 164l9 -19 14 -7 -3 21 12 -6 -4 21 17 -5 9 20 24 -6 24 8 16 -4 10 9 12 -14 11 8 14 -10 20 8 12 -4 18 6 25 -14 11 10 27 -6 19 -11 12 3 18 -8 19 0 22 -12 14 4 -7 17 -23 10 -19 4 -34 3 -49 13 -85 3 -45 -2 -51 0 -36 -9 -14 -8Z"/></g></svg><i class="beam"></i></div>
-<div class="scene result" hidden><div class="clockface"><div class="cap">Estimated total immersion</div><strong id="totalTime">≈ 10 days</strong><div class="days" aria-hidden="true"></div>
-<div class="shorttime"><b>A few hours</b><span>to the first shoreline contact in reverse</span></div></div></div>
-<div class="topline"><span><i></i>Simulation</span><span id="frameNo">01 / 05</span></div>
-<span id="viewName"></span>
+<div class="eyeline">Interactive patrol　/　Case 01</div>
+<div class="missionTitle"><h2>Follow the blue cap.</h2><p>Where did the bottle enter the water? Fly the survey, follow the bottle and see how a time estimate changes the search.</p></div>
+<div id="mission">
+<div id="chapters" role="group" aria-label="Patrol chapters">
+<button aria-pressed="true"><i>01</i>Flight</button>
+<button aria-pressed="false"><i>02</i>Detect</button>
+<button aria-pressed="false"><i>03</i>Deploy</button>
+<button aria-pressed="false"><i>04</i>Track</button>
+<button aria-pressed="false"><i>05</i>Algae</button>
+<button aria-pressed="false"><i>06</i>AI time</button>
+<button aria-pressed="false"><i>07</i>Compare</button>
 </div>
-<div class="brief"><div id="stepsNew" role="group" aria-label="Patrol stages">
-<button>Find</button><button>Deploy</button><button>Track</button><button>Scan</button><button>Estimate</button></div>
-<div class="stepnote" aria-live="polite" aria-atomic="true"><h3 id="stepTitle"></h3><p id="explain"></p></div>
-<div class="go"><button class="btn" id="patrol"></button><button id="nextFrame">Next step <span>→</span></button><a href="#lab" hidden id="toLab">Trace the path →</a></div></div>
+<div class="missionBody">
+<div id="theater">
+<div class="patFrame">
+<canvas id="scope" width="1344" height="756" role="img" aria-label="Drone patrol simulation"></canvas>
+<button id="launchPatrol" aria-label="Start patrol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg>Start patrol</button>
+<div id="lag" role="status" hidden>Loading scene…</div>
+<a class="attribution" id="coastCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap</a>
 </div>
-</section>
+<div id="transport">
+<button id="patrol" aria-label="Start patrol"></button>
+<input type="range" id="scrub" aria-label="Patrol timeline" min="0" step="0.01" value="0">
+<output id="runtime" for="scrub"></output>
+<button id="expandPatrol" aria-label="Expand scene"><svg viewBox="0 0 24 24"><path d="M8 3H3V8 M16 3H21V8 M8 21H3V16 M16 21H21V16"/></svg></button>
+</div></div>
+<div class="missionNotes">
+<div aria-live="polite"><div id="seq" class="cap"></div>
+<h3 id="stepTitle"></h3><p id="explain"></p></div>
+<div class="patBottom">
+<div id="layerSwitch" role="group" hidden><button></button><button></button></div>
+<div class="patSample"><span id="indicator"></span><strong id="reading"></strong></div>
+<div class="patLinks"><button id="backStep" aria-label="Previous stage">←</button><button id="nextFrame">Next step →</button><button id="restart" hidden>Replay ↻</button><a href="#lab" id="toLab" hidden>Trace lab →</a></div>
+</div></div></div>
+<div id="takeaway" hidden>
+<div><b>Nanhui　/　Separate tracking test</b><p>Distance from the known release point. This test measures the effect of boat tracking. The effect of the algal time estimate still needs a separate test.</p></div>
+<div class="errPair"><div><span>Currents and tides</span><b>≈ 10 km</b></div><div><span>With boat tracking</span><b>≈ 2 km</b></div></div>
+</div>
+</div></section>
+
 <section class="lab" id="lab"><div class="wrap">
 <div class="eyeline">Trace lab   /   Shanghai, China</div>
 <div class="titleline"><h2>Where would you look first?</h2><div class="seg" id="experiment">
@@ -152,6 +167,5 @@
 
 <footer><div class="wrap"><a class="brand" href="#home"><img src="assets/logo.svg" width="40" height="40" alt="">LitterTrace</a><div>Conrad Challenge   /   Energy & Environment</div><a href="#home">Back to top</a></div></footer>
 <dialog id="full" aria-label="Image viewer"><div><span></span><button aria-label="Close">×</button></div><img alt=""></dialog>
-<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=8"></script><script src="controller.js"></script>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=9"></script><script src="controller.js"></script>
 </body></html>
-

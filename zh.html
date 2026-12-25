@@ -5,7 +5,7 @@
 <title>LitterTrace — 近岸漂浮垃圾溯源</title>
 <meta name="description" content="从上海近岸案例出发，探索无人机、太阳能跟踪船和粒子回溯模型如何帮助寻找海漂垃圾的来源。">
 <link rel="icon" href="assets/logo.svg"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
-<link rel="stylesheet" href="voyage.css?v=8">
+<link rel="stylesheet" href="voyage.css?v=9">
 </head>
 <body>
 <a class="skip" href="#lab">跳到回溯实验室</a>
@@ -42,30 +42,45 @@
 </section>
 <section class="wrap trip" id="system">
 <div class="eyeline">交互巡检　/　案例 01</div>
-<div class="voy-head"><h2>跟住这个蓝盖瓶。</h2><p>点击开始巡检，看无人机如何发现目标、小船如何跟踪，再用瓶身的藻类推测它在水里待了多久。</p></div>
-<div class="deck">
-<div id="monitor" data-frame="0">
-<div class="scene aerial"><img alt="从空中发现蓝盖瓶" src="assets/media/overhead.webp">
-<svg viewBox="0 0 600 330" preserveAspectRatio="none"><g class="cross"><path d="M300 0V126M300 204V330M0 165H190M410 165H600" stroke-dasharray="4 8" opacity=".55"/><circle cx="300" cy="165" r="108" opacity=".4"/></g></svg><i class="beam"></i></div>
-<div class="scene rotary" hidden><div class="indexer"><img alt="环形投放舱概念设计" src="assets/media/bay.webp">
-<svg viewBox="0 0 300 300"><g class="sector"><path d="M144 115 129 18 Q150 14 171 18L156 115Z" fill="#69ffcd5e" stroke="#8effda" stroke-width="2"/><circle cx="150" cy="150" r="34" stroke-dasharray="4 5"/></g></svg></div>
-<svg viewBox="0 0 600 330" class="drop"><path d="M409 110H495V208" stroke-dasharray="3 6"/><path d="M479 192L495 209 511 192"/><g class="launch"><path d="M464 226h61l-10 14h-40Z" fill="currentColor"/><path d="M457 249q9 -7 18 0t18 0 18 0 18 0"/></g></svg></div>
-<div class="scene follow" hidden><img alt="太阳能小船接近目标" src="assets/media/tracker.webp">
-<svg viewBox="0 0 600 330" preserveAspectRatio="none"><path d="M180 162L341 148" class="range" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="180" cy="162" r="6" fill="currentColor"/><circle class="signal" cx="180" cy="162" r="12"/><circle cx="341" cy="148" r="6" fill="#ffc371" stroke="#ffc371"/><path d="M180 162 96 90H36M341 148 398 240H490" opacity=".85"/><text x="36" y="80">船载定位</text><text x="400" y="262">瓶身目标</text></svg></div>
-<div class="scene algae" hidden><img alt="瓶身近水线处的附着物" src="assets/media/side-bottle.webp">
-<svg viewBox="0 0 600 330" preserveAspectRatio="none"><defs><clipPath id="sweep"><rect width="600" height="330" id="wipe"/></clipPath></defs>
-<g clip-path="url(#sweep)"><path fill="#37fbd898" stroke-width="1" d="M78 164l9 -19 14 -7 -3 21 12 -6 -4 21 17 -5 9 20 24 -6 24 8 16 -4 10 9 12 -14 11 8 14 -10 20 8 12 -4 18 6 25 -14 11 10 27 -6 19 -11 12 3 18 -8 19 0 22 -12 14 4 -7 17 -23 10 -19 4 -34 3 -49 13 -85 3 -45 -2 -51 0 -36 -9 -14 -8Z"/></g></svg><i class="beam"></i></div>
-<div class="scene result" hidden><div class="clockface"><div class="cap">预计累计浸水时间</div><strong id="totalTime">约 10 天</strong><div class="days" aria-hidden="true"></div>
-<div class="shorttime"><b>仅几小时</b><span>回溯至首次触岸</span></div></div></div>
-<div class="topline"><span><i></i>模拟任务</span><span id="frameNo">01 / 05</span></div>
-<span id="viewName"></span>
+<div class="missionTitle"><h2>跟住这个蓝盖瓶。</h2><p>这只瓶子从哪里入水？从空中巡查到贴近水面跟踪，看看浸水时间如何改变排查位置。</p></div>
+<div id="mission">
+<div id="chapters" role="group" aria-label="切换巡检环节">
+<button aria-pressed="true"><i>01</i>巡航</button>
+<button aria-pressed="false"><i>02</i>发现</button>
+<button aria-pressed="false"><i>03</i>投放</button>
+<button aria-pressed="false"><i>04</i>跟踪</button>
+<button aria-pressed="false"><i>05</i>识藻</button>
+<button aria-pressed="false"><i>06</i>估时</button>
+<button aria-pressed="false"><i>07</i>修正</button>
 </div>
-<div class="brief"><div id="stepsNew" role="group" aria-label="巡检环节">
-<button>发现</button><button>投放</button><button>跟踪</button><button>识藻</button><button>估时</button></div>
-<div class="stepnote" aria-live="polite" aria-atomic="true"><h3 id="stepTitle"></h3><p id="explain"></p></div>
-<div class="go"><button class="btn" id="patrol"></button><button id="nextFrame">下一步 <span>→</span></button><a href="#lab" hidden id="toLab">查看回溯 →</a></div></div>
+<div class="missionBody">
+<div id="theater">
+<div class="patFrame">
+<canvas id="scope" width="1344" height="756" role="img" aria-label="无人机巡检模拟"></canvas>
+<button id="launchPatrol" aria-label="开始巡检"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg>开始巡检</button>
+<div id="lag" role="status" hidden>正在载入画面…</div>
+<a class="attribution" id="coastCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap</a>
 </div>
-</section>
+<div id="transport">
+<button id="patrol" aria-label="开始巡检"></button>
+<input type="range" id="scrub" aria-label="拖动巡检进度" min="0" step="0.01" value="0">
+<output id="runtime" for="scrub"></output>
+<button id="expandPatrol" aria-label="放大画面"><svg viewBox="0 0 24 24"><path d="M8 3H3V8 M16 3H21V8 M8 21H3V16 M16 21H21V16"/></svg></button>
+</div></div>
+<div class="missionNotes">
+<div aria-live="polite"><div id="seq" class="cap"></div>
+<h3 id="stepTitle"></h3><p id="explain"></p></div>
+<div class="patBottom">
+<div id="layerSwitch" role="group" hidden><button></button><button></button></div>
+<div class="patSample"><span id="indicator"></span><strong id="reading"></strong></div>
+<div class="patLinks"><button id="backStep" aria-label="上一步">←</button><button id="nextFrame">下一步 →</button><button id="restart" hidden>再巡检一次 ↻</button><a href="#lab" id="toLab" hidden>回溯实验室 →</a></div>
+</div></div></div>
+<div id="takeaway" hidden>
+<div><b>南汇　/　独立跟踪对照模拟</b><p>对比回推位置与已知投放点的距离。这组数据衡量的是小船跟踪的贡献。藻类估时单独带来的误差变化还需验证。</p></div>
+<div class="errPair"><div><span>仅洋流和潮汐</span><b>≈ 10 km</b></div><div><span>加入小船跟踪</span><b>≈ 2 km</b></div></div>
+</div>
+</div></section>
+
 <section class="lab" id="lab"><div class="wrap">
 <div class="eyeline">回溯实验室   /   中国上海</div>
 <div class="titleline"><h2>先去哪里排查？</h2><div class="seg" id="experiment">
@@ -152,6 +167,5 @@
 
 <footer><div class="wrap"><a class="brand" href="#home"><img src="assets/logo.svg" width="40" height="40" alt="">LitterTrace</a><div>康莱德创新者大会   /   能源与环境</div><a href="#home">返回顶部</a></div></footer>
 <dialog id="full" aria-label="放大看图"><div><span></span><button aria-label="关闭">×</button></div><img alt=""></dialog>
-<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=8"></script><script src="controller.js"></script>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=9"></script><script src="controller.js"></script>
 </body></html>
-
