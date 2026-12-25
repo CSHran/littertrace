@@ -8,12 +8,13 @@
 <link rel="stylesheet" href="voyage.css?v=10">
 <link rel="stylesheet" href="fusion.css?v=1">
 <link rel="stylesheet" href="brand.css?v=11">
+<link rel="stylesheet" href="prototype.css?v=1">
 </head>
 <body>
 <a class="skip" href="#lab">跳到回溯实验室</a>
 <header><div class="wrap bar">
 <a class="brand" href="#home" aria-label="LitterTrace"><img class="lt-sign" src="assets/logo.svg?v=11" width="43" height="39" alt=""><img class="lt-name" src="assets/wordmark.svg" width="151" height="23" alt="LitterTrace"></a>
-<nav id="nav"><a href="#system">巡检演示</a><a href="#lab">回溯实验室</a><a href="#evidence">双视角比对</a><a href="#pilot">商业规划</a><a href="#team">团队</a></nav>
+<nav id="nav"><a href="#system">巡检演示</a><a href="#engineering">原型机</a><a href="#lab">回溯实验室</a><a href="#evidence">双视角比对</a><a href="#pilot">商业规划</a><a href="#team">团队</a></nav>
 <div class="tools"><a class="lang" href="index.html">EN</a>
 <a class="ghost patrol-link" href="#system">查看巡检</a>
 <button class="menu" aria-label="导航" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
@@ -133,6 +134,32 @@
  <div class="fx-foot"><span>图中路径和约 10 天的估时用于演示。实际调查还需核对潮汐记录，并到候选岸段寻找同类垃圾。</span><a href="#lab">查看粒子回溯实验　→</a></div>
 </div></section>
 
+<section id="engineering" aria-labelledby="build-title"><div class="wrap">
+ <div class="eyeline">工程验证</div>
+ <div class="build-intro"><h2 id="build-title">一个投放口，<br>一次释放一艘船。</h2>
+  <p>无人机发现垃圾后，在目标附近投放一艘跟踪船。我们在 20 舱位方案中用舵机带动底盘，每转 18°，底部开口就对准下一个船舱。</p>
+ </div>
+ <div class="build-pair">
+  <figure>
+   <div class="build-label"><span>01</span><h3>早期 NX 三维模型</h3></div>
+   <button class="build-zoom build-cad" type="button" aria-haspopup="dialog"><img id="cadpic" loading="lazy" src="assets/media/cad23.webp" alt="NX 三维模型，移去上盖后可见小船舱位"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span></button>
+   <figcaption><div class="switch" id="cads" role="group" aria-label="三维模型视图"><button type="button" aria-pressed="true" data-view="23" data-alt="NX 三维模型，移去上盖后可见小船舱位" data-note="小船侧立，沿中心轴呈放射状排列，让同一圈内能容纳更多跟踪船。">内部船舱</button>
+<button type="button" aria-pressed="false" data-view="21" data-alt="NX 三维模型，展示上层中心板上的飞控和电池" data-note="飞控居中，电池放在中心板一侧，给下方的船舱和投放机构留出空间。">飞控层</button>
+<button type="button" aria-pressed="false" data-view="25" data-alt="NX 三维模型，展示外壳、前置相机和起落架" data-note="外壳设计为飞控和线路提供遮护，同时为前置相机和底部投放口留出空间。">外壳</button></div>
+    <p id="cad-note" aria-live="polite">小船侧立，沿中心轴呈放射状排列，让同一圈内能容纳更多跟踪船。</p></figcaption>
+  </figure>
+  <figure>
+   <div class="build-label"><span>02</span><h3>我们搭建的真机</h3></div>
+   <button class="build-zoom" type="button" aria-haspopup="dialog"><img loading="lazy" width="1280" height="720" src="assets/media/prototype.webp" alt="工作台上的 LitterTrace 四旋翼真机，可见碳纤维中心板和前置相机"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span></button>
+   <figcaption><div class="build-footage"><i></i>团队实拍视频截图</div>
+    <p>真机未装外壳，能看到蓝色减震垫上的飞控、上下碳纤维板之间的白色舱隔板，以及机头下方的相机。</p></figcaption>
+  </figure>
+ </div>
+ <div class="build-test"><strong>21 / 21</strong>
+  <p>数字模型中，底盘转角在 0° 至 360° 的 21 个检查点均与指令一致，最后回到零位。实际投放可靠性仍需通过真机测试验证。</p>
+  <a class="simple" download href="assets/lab/plate-angles.csv">转角记录 ↓ CSV</a>
+ </div>
+</div></section>
 <section class="lab" id="lab"><div class="wrap">
 <div class="eyeline">回溯实验室   /   中国上海</div>
 <div class="titleline"><h2>先去哪里排查？</h2><div class="seg" id="experiment">
@@ -208,12 +235,50 @@
 <small>以上为假设情景下的年收入，未扣除成本，尚未签约。</small></div>
 <figure><img loading="lazy" src="assets/media/shoreline.webp" alt="中国沿海部分海湾分布示意"><figcaption>部分海湾示意图　/　GeoNames · DataV</figcaption></figure></div>
 </section>
-<section class="team" id="team"><div class="wrap">
-<div class="eyeline">团队介绍</div>
-<div class="teamgrid"><div><h2>我们是 LitterTrace。</h2>
-<p>我们是来自上海的两名学生。一个负责让无人机和小船跟住垃圾，另一个研究水流和藻类。我们想一起弄清楚，眼前这件垃圾可能从哪里来。</p></div>
-<div class="roles"><div><h3>队长 · 飞行器与跟踪系统</h3><p>有五年无人机学习经历，负责机体、转盘投放机构，以及小船的 C++ 跟踪与定位程序。</p></div>
-<div><h3>环境研究与建模负责人</h3><p>负责粒子回溯、藻类附着与浸水时间研究，设计现场核查方案，分析用户需求和试点成本。</p></div></div></div>
+<section class="team" id="team" aria-labelledby="team-heading"><div class="wrap">
+ <div class="eyeline">团队</div>
+ <div class="teamgrid">
+  <div><h2 id="team-heading">认识 LitterTrace 团队</h2>
+   <p>我们是来自上海的两名学生。海滩刚清理过，为什么又有垃圾漂回来？我们一个做无人机，一个研究漂流轨迹。于是，我们决定一起跟住一个瓶子，看看能不能沿着它走过的路找到入水的岸段。</p>
+  </div>
+  <div class="roles">
+   <div><h3>万恩豪 <span>队长 · 工程设计</span></h3>
+    <p>恩豪有五年无人机制作经验，负责机身和旋转投放机构的三维设计与装配检查，并用 C++ 开发小船的定位与跟踪程序。</p></div>
+   <div><h3>梁皓哲 <span>环境建模与商业分析</span></h3>
+    <p>皓哲负责粒子漂移与回溯建模，研究能否根据藻类附着情况估算垃圾的入水时长，同时调研沿海巡检需求并测算成本。</p></div>
+  </div>
+ </div>
+ <div class="principles">
+  <div><h3>使命</h3><p>当垃圾反复上岸时，帮助巡检人员判断先去哪里排查来源。</p></div>
+  <div><h3>愿景</h3><p>让沿海社区有机会在源头拦截垃圾，减少对同一片海滩的反复清理。</p></div>
+  <div><h3>价值观</h3><p>如实说明每次估计的不确定性，到现场检验预测，回收每一艘跟踪船。</p></div>
+ </div>
+ <details class="sources" id="sources" open>
+  <summary>研究、数据与鸣谢</summary>
+  <div class="source-grid">
+   <div><h3>研究文献</h3>
+    <a href="https://malaysia.un.org/sites/default/files/2022-02/POLSOLSum_1.pdf" target="_blank" rel="noopener noreferrer">联合国环境规划署（2021）· 海洋垃圾与塑料污染全球评估（PDF）</a>
+    <a href="https://gmd.copernicus.org/articles/11/1405/2018/" target="_blank" rel="noopener noreferrer">Dagestad 等（2018）· OpenDrift 漂移模型</a>
+    <a href="https://doi.org/10.1371/journal.pone.0242459" target="_blank" rel="noopener noreferrer">Duncan 等（2020）· 瓶体漂流追踪</a>
+    <a href="https://doi.org/10.3389/fmicb.2018.01571" target="_blank" rel="noopener noreferrer">Dussud 等（2018）· 塑料表面微生物定殖</a>
+    <a href="https://www.tnt.uni-hannover.de/papers/data/1640/Semantic%20segmentation%20for%20fully%20automated%20macrofouling%20analysis%20on%20coatings%20after%20field%20exposure.pdf" target="_blank" rel="noopener noreferrer">Krause 等（2023）· 涂层表面附着生物的图像分割（PDF）</a>
+   </div>
+   <div><h3>数据与地图</h3>
+    <a href="https://www.shanghai.gov.cn/nw18454/20250220/1da4d1ec88a945a384d7361a6406a5e5.html" target="_blank" rel="noopener noreferrer">上海市政府 · 长江口清理记录</a>
+    <a href="https://www.shanghai.gov.cn/gwk/search/content/59f435a9def34eea8f0ffd8328f45ade" target="_blank" rel="noopener noreferrer">上海市政府 · 奉贤海岸管理</a>
+    <a href="https://www.mee.gov.cn/ywdt/xwfb/202407/t20240711_1081348.shtml" target="_blank" rel="noopener noreferrer">生态环境部 · 美丽海湾建设</a>
+    <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener noreferrer">Open-Meteo · 海洋气象数据</a>
+    <a href="https://open-meteo.com/en/docs/historical-forecast-api" target="_blank" rel="noopener noreferrer">Open-Meteo · 历史预报数据</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 贡献者 · ODbL</a>
+    <p><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://datav.aliyun.com/portal/school/atlas/area_selector" target="_blank" rel="noopener noreferrer">DataV</a></p>
+   </div>
+   <div><h3>制作与鸣谢</h3>
+    <p>团队提供 NX 三维模型、真机录像、上海漂移分析笔记和塑料检测结果。巡检动画取材于项目影片，影片部分水面素材来自 <a href="https://mixkit.co/" target="_blank" rel="noopener noreferrer">Mixkit</a>。</p>
+    <p>部分设备和垃圾示意图由 AI 生成。OpenAI ChatGPT 和 Codex 协助文字整理、翻译、网页开发和数据可视化（2026 年 12 月）。</p>
+   </div>
+  </div>
+  <p class="data-note"><strong>数据说明　</strong>上海粒子回溯和风偏实验使用不同的模拟数据。在南汇对照模拟中，加入小船跟踪数据后，回溯误差从约 10 公里降至约 2 公里。藻类估时仅用于演示，能否进一步提高精度仍待验证。</p>
+ </details>
 </div></section>
 </main>
 
@@ -223,6 +288,6 @@
 <a class="lt-top" href="#home">返回顶部<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
 </div></footer>
 <dialog id="full" aria-label="放大看图"><div><span></span><button aria-label="关闭">×</button></div><img alt=""></dialog>
-<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=10"></script><script src="controller.js"></script>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=12"></script><script src="patrol.js?v=10"></script><script src="controller.js"></script>
 <script src="fusion.js?v=1"></script>
 </body></html>

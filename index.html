@@ -8,12 +8,13 @@
 <link rel="stylesheet" href="voyage.css?v=10">
 <link rel="stylesheet" href="fusion.css?v=1">
 <link rel="stylesheet" href="brand.css?v=11">
+<link rel="stylesheet" href="prototype.css?v=1">
 </head>
 <body>
 <a class="skip" href="#lab">Skip to trace lab</a>
 <header><div class="wrap bar">
 <a class="brand" href="#home" aria-label="LitterTrace"><img class="lt-sign" src="assets/logo.svg?v=11" width="43" height="39" alt=""><img class="lt-name" src="assets/wordmark.svg" width="151" height="23" alt="LitterTrace"></a>
-<nav id="nav"><a href="#system">Patrol</a><a href="#lab">Trace lab</a><a href="#evidence">Image pairs</a><a href="#pilot">Business</a><a href="#team">Team</a></nav>
+<nav id="nav"><a href="#system">Patrol</a><a href="#engineering">Prototype</a><a href="#lab">Trace lab</a><a href="#evidence">Image pairs</a><a href="#pilot">Business</a><a href="#team">Team</a></nav>
 <div class="tools"><a class="lang" href="zh.html">中文</a>
 <a class="ghost patrol-link" href="#system">Explore patrol</a>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
@@ -133,6 +134,32 @@
  <div class="fx-foot"><span>The paths and 10-day estimate illustrate the method. A field team would check the proposed shoreline against tide records and local debris.</span><a href="#lab">Explore the particle model　→</a></div>
 </div></section>
 
+<section id="engineering" aria-labelledby="build-title"><div class="wrap">
+ <div class="eyeline">Engineering check</div>
+ <div class="build-intro"><h2 id="build-title">One opening.<br>One boat at a time.</h2>
+  <p>We designed the drone to release one tracker near a piece of floating litter. In the 20-bay design, a servo turns the bottom plate by 18° to align its opening with the next boat.</p>
+ </div>
+ <div class="build-pair">
+  <figure>
+   <div class="build-label"><span>01</span><h3>Early NX model</h3></div>
+   <button class="build-zoom build-cad" type="button" aria-haspopup="dialog"><img id="cadpic" loading="lazy" src="assets/media/cad23.webp" alt="NX model with the cover removed to show the tracker bays"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span></button>
+   <figcaption><div class="switch" id="cads" role="group" aria-label="CAD view"><button type="button" aria-pressed="true" data-view="23" data-alt="NX model with the cover removed to show the tracker bays" data-note="Storing each boat on its side makes room for more trackers around the central shaft.">Open body</button>
+<button type="button" aria-pressed="false" data-view="21" data-alt="NX model of the flight controller and battery on the upper deck" data-note="The upper deck holds the flight electronics above the rotating mechanism, keeping the boat bays clear.">Flight deck</button>
+<button type="button" aria-pressed="false" data-view="25" data-alt="NX model of the enclosed drone with a front camera and landing gear" data-note="The proposed cover shields the electronics while leaving the front camera and the underside release path clear.">Outer shell</button></div>
+    <p id="cad-note" aria-live="polite">Storing each boat on its side makes room for more trackers around the central shaft.</p></figcaption>
+  </figure>
+  <figure>
+   <div class="build-label"><span>02</span><h3>Our prototype</h3></div>
+   <button class="build-zoom" type="button" aria-haspopup="dialog"><img loading="lazy" width="1280" height="720" src="assets/media/prototype.webp" alt="LitterTrace quadcopter on the workbench with the carbon-fiber deck and front camera visible"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span></button>
+   <figcaption><div class="build-footage"><i></i>Frame from our workshop video</div>
+    <p>With the cover off, you can see the flight controller on blue dampers, the white partitions between bays and the camera at the front.</p></figcaption>
+  </figure>
+ </div>
+ <div class="build-test"><strong>21 / 21</strong>
+  <p>In the digital model, the plate matched every commanded angle from 0° to 360°, including the return to zero. A physical release still needs a separate test.</p>
+  <a class="simple" download href="assets/lab/plate-angles.csv">Angle readings ↓ CSV</a>
+ </div>
+</div></section>
 <section class="lab" id="lab"><div class="wrap">
 <div class="eyeline">Trace lab   /   Shanghai, China</div>
 <div class="titleline"><h2>Where would you look first?</h2><div class="seg" id="experiment">
@@ -208,12 +235,50 @@
 <small>Hypothetical annual revenue before costs. Actual demand remains untested.</small></div>
 <figure><img loading="lazy" src="assets/media/shoreline.webp" alt="Selected bays along China's coast"><figcaption>Selected bays · illustrative map　/　GeoNames · DataV</figcaption></figure></div>
 </section>
-<section class="team" id="team"><div class="wrap">
-<div class="eyeline">Team</div>
-<div class="teamgrid"><div><h2>Meet LitterTrace.</h2>
-<p>We’re two students from Shanghai. One of us builds the aircraft and tracking boats. The other studies the water they travel through. Together we’re learning how to follow a piece of litter back to shore.</p></div>
-<div class="roles"><div><h3>Team captain · Engineering</h3><p>Five years of drone experience inform the airframe, rotary release mechanism and C++ tracking software.</p></div>
-<div><h3>Environmental modeling lead</h3><p>Studies particle drift, algal growth and immersion time, and plans how patrol teams could test the results.</p></div></div></div>
+<section class="team" id="team" aria-labelledby="team-heading"><div class="wrap">
+ <div class="eyeline">Team</div>
+ <div class="teamgrid">
+  <div><h2 id="team-heading">Meet LitterTrace.</h2>
+   <p>We’re two students in Shanghai. We kept coming back to one question. Why does litter return to a beach after a cleanup? One of us builds drones and the other studies how objects drift. Together, we decided to follow one bottle and see how far back we could trace it.</p>
+  </div>
+  <div class="roles">
+   <div><h3>Enhao Wan <span>Team captain · Engineering</span></h3>
+    <p>Enhao drew on five years of drone building to design the airframe and rotary release. He also writes the C++ software that helps the boat locate and follow a target.</p></div>
+   <div><h3>Haozhe Liang <span>Environmental modeling &amp; business</span></h3>
+    <p>Haozhe models particle drift and studies whether algae can reveal how long litter has been in the water. He also investigates what coastal crews need and what a patrol would cost.</p></div>
+  </div>
+ </div>
+ <div class="principles">
+  <div><h3>Mission</h3><p>Help coastal crews decide where to look first when litter keeps washing ashore.</p></div>
+  <div><h3>Vision</h3><p>We want communities to catch litter where it enters the water, so they spend less time cleaning the same beach again and again.</p></div>
+  <div><h3>Values</h3><p>Show the uncertainty in every estimate. Check predictions in the field. Bring every tracking boat home.</p></div>
+ </div>
+ <details class="sources" id="sources" open>
+  <summary>Research, data and credits</summary>
+  <div class="source-grid">
+   <div><h3>Research</h3>
+    <a href="https://malaysia.un.org/sites/default/files/2022-02/POLSOLSum_1.pdf" target="_blank" rel="noopener noreferrer">UNEP (2021) · From Pollution to Solution (PDF)</a>
+    <a href="https://gmd.copernicus.org/articles/11/1405/2018/" target="_blank" rel="noopener noreferrer">Dagestad et al. (2018) · OpenDrift</a>
+    <a href="https://doi.org/10.1371/journal.pone.0242459" target="_blank" rel="noopener noreferrer">Duncan et al. (2020) · Message in a bottle</a>
+    <a href="https://doi.org/10.3389/fmicb.2018.01571" target="_blank" rel="noopener noreferrer">Dussud et al. (2018) · Microbial colonization of plastics</a>
+    <a href="https://www.tnt.uni-hannover.de/papers/data/1640/Semantic%20segmentation%20for%20fully%20automated%20macrofouling%20analysis%20on%20coatings%20after%20field%20exposure.pdf" target="_blank" rel="noopener noreferrer">Krause et al. (2023) · Image segmentation of fouling on coatings (PDF)</a>
+   </div>
+   <div><h3>Data and maps</h3>
+    <a href="https://www.shanghai.gov.cn/nw18454/20250220/1da4d1ec88a945a384d7361a6406a5e5.html" target="_blank" rel="noopener noreferrer">Shanghai · Yangtze estuary cleanup</a>
+    <a href="https://www.shanghai.gov.cn/gwk/search/content/59f435a9def34eea8f0ffd8328f45ade" target="_blank" rel="noopener noreferrer">Shanghai · Fengxian coastline</a>
+    <a href="https://www.mee.gov.cn/ywdt/xwfb/202407/t20240711_1081348.shtml" target="_blank" rel="noopener noreferrer">Ministry of Ecology and Environment · Beautiful Bays</a>
+    <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener noreferrer">Open-Meteo · Marine Weather API</a>
+    <a href="https://open-meteo.com/en/docs/historical-forecast-api" target="_blank" rel="noopener noreferrer">Open-Meteo · Historical Forecast API</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a>
+    <p><a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://datav.aliyun.com/portal/school/atlas/area_selector" target="_blank" rel="noopener noreferrer">DataV</a></p>
+   </div>
+   <div><h3>Credits</h3>
+    <p>Our team supplied the NX models, prototype footage, Shanghai drift notebook and plastic detector results. The patrol animation draws on our project film, which includes water footage from <a href="https://mixkit.co/" target="_blank" rel="noopener noreferrer">Mixkit</a>.</p>
+    <p>We used AI to illustrate equipment and litter. OpenAI ChatGPT and Codex helped with writing, translation, web development and data visualization (December 2026).</p>
+   </div>
+  </div>
+  <p class="data-note"><strong>How to read the results. </strong>The Shanghai particle and wind experiments use separate simulations. In a separate Nanhui simulation, adding boat tracking reduced the error from about 10 km to 2 km. The algae-based time estimate is illustrative, and its effect on accuracy still needs testing.</p>
+ </details>
 </div></section>
 </main>
 
@@ -223,6 +288,6 @@
 <a class="lt-top" href="#home">Back to top<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
 </div></footer>
 <dialog id="full" aria-label="Image viewer"><div><span></span><button aria-label="Close">×</button></div><img alt=""></dialog>
-<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=10"></script><script src="controller.js"></script>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=12"></script><script src="patrol.js?v=10"></script><script src="controller.js"></script>
 <script src="fusion.js?v=1"></script>
 </body></html>

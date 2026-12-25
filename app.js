@@ -41,7 +41,14 @@ picks.forEach((btn,i)=>btn.onclick=()=>{
 });
 picks[0].click();
 const full=$('#full');
-all('.enlarge').forEach(b=>b.onclick=()=>{
+const views=all('#cads button'),cad=$('#cadpic');
+views.forEach(b=>b.onclick=()=>{
+ views.forEach(view=>view.setAttribute('aria-pressed',view===b));
+ cad.src='assets/media/cad'+b.dataset.view+'.webp';
+ cad.alt=b.dataset.alt;
+ $('#cad-note').textContent=b.dataset.note;
+});
+all('.enlarge,.build-zoom').forEach(b=>b.onclick=()=>{
  const im=b.querySelector('img');full.querySelector('img').src=im.src;
  full.querySelector('img').alt=im.alt;full.querySelector('span').textContent=im.alt;full.showModal();
 });
