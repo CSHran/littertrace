@@ -4,16 +4,18 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#041c29">
 <title>LitterTrace — 近岸漂浮垃圾溯源</title>
 <meta name="description" content="从上海近岸案例出发，探索无人机、太阳能跟踪船和粒子回溯模型如何帮助寻找海漂垃圾的来源。">
-<link rel="icon" href="assets/logo.svg"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
-<link rel="stylesheet" href="voyage.css?v=9">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=11"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
+<link rel="stylesheet" href="voyage.css?v=10">
+<link rel="stylesheet" href="fusion.css?v=1">
+<link rel="stylesheet" href="brand.css?v=11">
 </head>
 <body>
 <a class="skip" href="#lab">跳到回溯实验室</a>
 <header><div class="wrap bar">
-<a class="brand" href="#home"><img src="assets/logo.svg" width="45" height="43" alt="">LitterTrace</a>
+<a class="brand" href="#home" aria-label="LitterTrace"><img class="lt-sign" src="assets/logo.svg?v=11" width="43" height="39" alt=""><img class="lt-name" src="assets/wordmark.svg" width="151" height="23" alt="LitterTrace"></a>
 <nav id="nav"><a href="#system">巡检演示</a><a href="#lab">回溯实验室</a><a href="#evidence">双视角比对</a><a href="#pilot">商业规划</a><a href="#team">团队</a></nav>
 <div class="tools"><a class="lang" href="index.html">EN</a>
-<button class="ghost patrol-link" data-start aria-label="开始巡检"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></svg>开始巡检</button>
+<a class="ghost patrol-link" href="#system">查看巡检</a>
 <button class="menu" aria-label="导航" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
 </div></header>
 <main>
@@ -42,8 +44,16 @@
 </section>
 <section class="wrap trip" id="system">
 <div class="eyeline">交互巡检　/　案例 01</div>
-<div class="missionTitle"><h2>跟住这个蓝盖瓶。</h2><p>这只瓶子从哪里入水？从空中巡查到贴近水面跟踪，看看浸水时间如何改变排查位置。</p></div>
+<div class="missionTitle"><h2>跟住这个蓝盖瓶。</h2><p>这只瓶子从哪里入水？点选画面下方的七个环节，看浸水时间如何改变排查位置。</p></div>
 <div id="mission">
+<div class="missionBody">
+<div class="patScenes"><div id="theater">
+<div class="patFrame">
+<canvas id="scope" width="1344" height="756" role="img" aria-label="无人机巡检模拟"></canvas>
+<div id="lag" role="status" hidden>正在载入画面…</div>
+<a class="attribution" id="coastCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap</a>
+</div>
+</div>
 <div id="chapters" role="group" aria-label="切换巡检环节">
 <button aria-pressed="true"><i>01</i>巡航</button>
 <button aria-pressed="false"><i>02</i>发现</button>
@@ -53,32 +63,74 @@
 <button aria-pressed="false"><i>06</i>估时</button>
 <button aria-pressed="false"><i>07</i>修正</button>
 </div>
-<div class="missionBody">
-<div id="theater">
-<div class="patFrame">
-<canvas id="scope" width="1344" height="756" role="img" aria-label="无人机巡检模拟"></canvas>
-<button id="launchPatrol" aria-label="开始巡检"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg>开始巡检</button>
-<div id="lag" role="status" hidden>正在载入画面…</div>
-<a class="attribution" id="coastCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap</a>
 </div>
-<div id="transport">
-<button id="patrol" aria-label="开始巡检"></button>
-<input type="range" id="scrub" aria-label="拖动巡检进度" min="0" step="0.01" value="0">
-<output id="runtime" for="scrub"></output>
-<button id="expandPatrol" aria-label="放大画面"><svg viewBox="0 0 24 24"><path d="M8 3H3V8 M16 3H21V8 M8 21H3V16 M16 21H21V16"/></svg></button>
-</div></div>
 <div class="missionNotes">
 <div aria-live="polite"><div id="seq" class="cap"></div>
 <h3 id="stepTitle"></h3><p id="explain"></p></div>
 <div class="patBottom">
 <div id="layerSwitch" role="group" hidden><button></button><button></button></div>
 <div class="patSample"><span id="indicator"></span><strong id="reading"></strong></div>
-<div class="patLinks"><button id="backStep" aria-label="上一步">←</button><button id="nextFrame">下一步 →</button><button id="restart" hidden>再巡检一次 ↻</button><a href="#lab" id="toLab" hidden>回溯实验室 →</a></div>
+<a href="#fusion" id="toLab" hidden>查看三条线索如何修正预测 →</a>
 </div></div></div>
 <div id="takeaway" hidden>
 <div><b>南汇　/　独立跟踪对照模拟</b><p>对比回推位置与已知投放点的距离。这组数据衡量的是小船跟踪的贡献。藻类估时单独带来的误差变化还需验证。</p></div>
 <div class="errPair"><div><span>仅洋流和潮汐</span><b>≈ 10 km</b></div><div><span>加入小船跟踪</span><b>≈ 2 km</b></div></div>
 </div>
+</div></section>
+
+<section id="fusion" class="fusion" aria-labelledby="fusion-heading"><div class="wrap">
+ <div class="eyeline">我们的创新　/　蓝盖瓶案例</div>
+ <div class="fx-intro">
+  <h2 id="fusion-heading">三条线索，回推入水岸段。</h2>
+  <p>海流模型给出可能的漂移路径。我们用无人机投放小船，测出这只瓶子怎么漂，用藻类估算它在水里待了多久，逐步修正回溯结果。</p>
+ </div>
+ <div class="fx-grid">
+  <div class="fx-choices" role="group" aria-label="逐步比较三种预测">
+   <div class="fx-hint">点选任一步，比较回溯结果 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h15l-4-4M20 17H5l4 4"/></svg></div>
+   <button class="fx-step" aria-pressed="false" aria-controls="fx-plot fx-output">
+    <span class="fx-photo fx-waves"><svg viewBox="0 0 110 92" aria-hidden="true"><path d="M-4 36C35 42 58 9 91 16m-7-6 8 6-9 6M-4 56C45 62 63 27 116 34M0 76C38 85 63 46 98 54m-7-7 9 7-10 6"/></svg></span>
+    <span class="fx-sentence"><small><span class="fx-num">01　</span>基础模型</small><strong>水会把瓶子带到哪里？</strong><span>从发现点出发，把风、海流和潮汐代入粒子模型，向过去推算多条可能路径。</span></span>
+   </button>
+   <button class="fx-step" aria-pressed="false" aria-controls="fx-plot fx-output">
+    <span class="fx-photo fx-boat"></span>
+    <span class="fx-sentence"><small><span class="fx-num">02　</span>加入跟踪船观测</small><strong>这只瓶子实际怎么漂？</strong><span>无人机投放小船。用船载 GPS 和相机还原瓶子轨迹，筛选漂移方向和速度相符的路径。</span></span>
+   </button>
+   <button class="fx-step" aria-pressed="true" aria-controls="fx-plot fx-output">
+    <span class="fx-photo fx-algae"></span>
+    <span class="fx-sentence"><small><span class="fx-num">03　</span>再加入藻类估时</small><strong>它在水里待了多久？</strong><span>小船拍到的瓶身有约 20.4% 的可见区域被藻类覆盖。估时模型还将结合水温和水质，推算累计浸水时间。</span></span>
+   </button>
+  </div>
+  <p id="fx-mobile" aria-live="polite"></p>
+  <div class="fx-board">
+   <div class="fx-plot" id="fx-plot">
+    <svg id="fx-map" role="img" aria-label="上海南汇近岸模拟回溯图" viewBox="0 0 880 442">
+     <defs>
+      <linearGradient id="fx-water" x1="0" y1="0" x2=".82" y2="1"><stop stop-color="#065c68"/><stop offset=".42" stop-color="#093b4b"/><stop offset="1" stop-color="#041e30"/></linearGradient>
+      <linearGradient id="fx-land" x1=".3" y1="0" x2=".8" y2="1"><stop stop-color="#185157"/><stop offset="1" stop-color="#287570"/></linearGradient>
+      <pattern id="fx-mesh" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#c6edff" stroke-width="1.2" opacity=".10" fill="none"/></pattern>
+      <filter id="fx-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+      <clipPath id="fx-seaClip"><path id="fx-seaShape"/></clipPath>
+     </defs>
+     <path d="M0 0H880V442H0Z" fill="url(#fx-water)"/>
+     <g id="fx-depth"></g>
+     <g id="fx-flow" clip-path="url(#fx-seaClip)"></g>
+     <path id="fx-coast" fill="url(#fx-land)" stroke="#7cc7b7" stroke-width="2"/>
+     <path d="M0 0H880V442H0Z" fill="url(#fx-mesh)"/>
+     <g id="fx-traces" clip-path="url(#fx-seaClip)"></g>
+     <g id="fx-labels"></g>
+     <g class="fx-place"><text x="34" y="47">上海 · 南汇近岸</text>
+      <text x="34" y="81">模拟路径</text></g>
+     <g transform="translate(826 44)" fill="#def5ee"><path d="M0 -14L9 9 0 4 -9 9Z"/><text x="0" y="35" text-anchor="middle" font-size="19">N</text></g>
+    </svg>
+    <a class="fx-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+   </div>
+   <div class="fx-output" aria-live="polite" aria-atomic="true" id="fx-output">
+    <div class="fx-tag"><span id="fx-kind"></span><span id="fx-ref"></span></div>
+    <h3 id="fx-title"></h3><p id="fx-detail"></p>
+   </div>
+  </div>
+ </div>
+ <div class="fx-foot"><span>图中路径和约 10 天的估时用于演示。实际调查还需核对潮汐记录，并到候选岸段寻找同类垃圾。</span><a href="#lab">查看粒子回溯实验　→</a></div>
 </div></section>
 
 <section class="lab" id="lab"><div class="wrap">
@@ -165,7 +217,12 @@
 </div></section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#home"><img src="assets/logo.svg" width="40" height="40" alt="">LitterTrace</a><div>康莱德创新者大会   /   能源与环境</div><a href="#home">返回顶部</a></div></footer>
+<footer><div class="wrap lt-footer">
+<div class="lt-identity"><a class="brand" href="#home" aria-label="LitterTrace"><img class="lt-sign" src="assets/logo.svg?v=11" width="43" height="39" alt=""><img class="lt-name" src="assets/wordmark.svg" width="151" height="23" alt="LitterTrace"></a><span>康莱德创新者大会　/　能源与环境</span></div>
+<a class="lt-contact" href="mailto:rhr_fly@163.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span><small>联系团队</small><strong>rhr_fly@163.com</strong></span></a>
+<a class="lt-top" href="#home">返回顶部<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+</div></footer>
 <dialog id="full" aria-label="放大看图"><div><span></span><button aria-label="关闭">×</button></div><img alt=""></dialog>
-<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=9"></script><script src="controller.js"></script>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=10"></script><script src="controller.js"></script>
+<script src="fusion.js?v=1"></script>
 </body></html>

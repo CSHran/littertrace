@@ -4,16 +4,18 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#041c29">
 <title>LitterTrace — Marine litter backtracking</title>
 <meta name="description" content="Explore how an aerial drone, solar tracking boats and ocean models could guide a coastal litter investigation in Shanghai.">
-<link rel="icon" href="assets/logo.svg"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
-<link rel="stylesheet" href="voyage.css?v=9">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=11"><link rel="preload" as="image" href="assets/media/p1.webp"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="lower.css">
+<link rel="stylesheet" href="voyage.css?v=10">
+<link rel="stylesheet" href="fusion.css?v=1">
+<link rel="stylesheet" href="brand.css?v=11">
 </head>
 <body>
 <a class="skip" href="#lab">Skip to trace lab</a>
 <header><div class="wrap bar">
-<a class="brand" href="#home"><img src="assets/logo.svg" width="45" height="43" alt="">LitterTrace</a>
+<a class="brand" href="#home" aria-label="LitterTrace"><img class="lt-sign" src="assets/logo.svg?v=11" width="43" height="39" alt=""><img class="lt-name" src="assets/wordmark.svg" width="151" height="23" alt="LitterTrace"></a>
 <nav id="nav"><a href="#system">Patrol</a><a href="#lab">Trace lab</a><a href="#evidence">Image pairs</a><a href="#pilot">Business</a><a href="#team">Team</a></nav>
 <div class="tools"><a class="lang" href="zh.html">中文</a>
-<button class="ghost patrol-link" data-start aria-label="Start patrol"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke="none"/></svg>Start patrol</button>
+<a class="ghost patrol-link" href="#system">Explore patrol</a>
 <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
 </div></header>
 <main>
@@ -42,8 +44,16 @@
 </section>
 <section class="wrap trip" id="system">
 <div class="eyeline">Interactive patrol　/　Case 01</div>
-<div class="missionTitle"><h2>Follow the blue cap.</h2><p>Where did the bottle enter the water? Fly the survey, follow the bottle and see how a time estimate changes the search.</p></div>
+<div class="missionTitle"><h2>Follow the blue cap.</h2><p>Where did the bottle enter the water? Select a step below the scene to see how the search changes.</p></div>
 <div id="mission">
+<div class="missionBody">
+<div class="patScenes"><div id="theater">
+<div class="patFrame">
+<canvas id="scope" width="1344" height="756" role="img" aria-label="Drone patrol simulation"></canvas>
+<div id="lag" role="status" hidden>Loading scene…</div>
+<a class="attribution" id="coastCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap</a>
+</div>
+</div>
 <div id="chapters" role="group" aria-label="Patrol chapters">
 <button aria-pressed="true"><i>01</i>Flight</button>
 <button aria-pressed="false"><i>02</i>Detect</button>
@@ -53,32 +63,74 @@
 <button aria-pressed="false"><i>06</i>AI time</button>
 <button aria-pressed="false"><i>07</i>Compare</button>
 </div>
-<div class="missionBody">
-<div id="theater">
-<div class="patFrame">
-<canvas id="scope" width="1344" height="756" role="img" aria-label="Drone patrol simulation"></canvas>
-<button id="launchPatrol" aria-label="Start patrol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg>Start patrol</button>
-<div id="lag" role="status" hidden>Loading scene…</div>
-<a class="attribution" id="coastCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap</a>
 </div>
-<div id="transport">
-<button id="patrol" aria-label="Start patrol"></button>
-<input type="range" id="scrub" aria-label="Patrol timeline" min="0" step="0.01" value="0">
-<output id="runtime" for="scrub"></output>
-<button id="expandPatrol" aria-label="Expand scene"><svg viewBox="0 0 24 24"><path d="M8 3H3V8 M16 3H21V8 M8 21H3V16 M16 21H21V16"/></svg></button>
-</div></div>
 <div class="missionNotes">
 <div aria-live="polite"><div id="seq" class="cap"></div>
 <h3 id="stepTitle"></h3><p id="explain"></p></div>
 <div class="patBottom">
 <div id="layerSwitch" role="group" hidden><button></button><button></button></div>
 <div class="patSample"><span id="indicator"></span><strong id="reading"></strong></div>
-<div class="patLinks"><button id="backStep" aria-label="Previous stage">←</button><button id="nextFrame">Next step →</button><button id="restart" hidden>Replay ↻</button><a href="#lab" id="toLab" hidden>Trace lab →</a></div>
+<a href="#fusion" id="toLab" hidden>Compare the three clues →</a>
 </div></div></div>
 <div id="takeaway" hidden>
 <div><b>Nanhui　/　Separate tracking test</b><p>Distance from the known release point. This test measures the effect of boat tracking. The effect of the algal time estimate still needs a separate test.</p></div>
 <div class="errPair"><div><span>Currents and tides</span><b>≈ 10 km</b></div><div><span>With boat tracking</span><b>≈ 2 km</b></div></div>
 </div>
+</div></section>
+
+<section id="fusion" class="fusion" aria-labelledby="fusion-heading"><div class="wrap">
+ <div class="eyeline">Our approach　/　Blue-cap bottle</div>
+ <div class="fx-intro">
+  <h2 id="fusion-heading">Three clues to one stretch of shore.</h2>
+  <p>A drift model tells us where the water could carry a bottle. We deploy a boat from a drone to measure the drift of this bottle, then use algae to estimate its time in the water.</p>
+ </div>
+ <div class="fx-grid">
+  <div class="fx-choices" role="group" aria-label="Compare the three steps">
+   <div class="fx-hint">Select a step to compare the predictions <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h15l-4-4M20 17H5l4 4"/></svg></div>
+   <button class="fx-step" aria-pressed="false" aria-controls="fx-plot fx-output">
+    <span class="fx-photo fx-waves"><svg viewBox="0 0 110 92" aria-hidden="true"><path d="M-4 36C35 42 58 9 91 16m-7-6 8 6-9 6M-4 56C45 62 63 27 116 34M0 76C38 85 63 46 98 54m-7-7 9 7-10 6"/></svg></span>
+    <span class="fx-sentence"><small><span class="fx-num">01　</span>Drift model</small><strong>Where could it drift?</strong><span>Run many virtual particles backward from the discovery point using wind, currents and tides.</span></span>
+   </button>
+   <button class="fx-step" aria-pressed="false" aria-controls="fx-plot fx-output">
+    <span class="fx-photo fx-boat"></span>
+    <span class="fx-sentence"><small><span class="fx-num">02　</span>Add boat tracking</small><strong>How does this bottle move?</strong><span>The drone releases a boat. Its GPS and camera reconstruct the bottle’s track so we can compare it with the simulated paths.</span></span>
+   </button>
+   <button class="fx-step" aria-pressed="true" aria-controls="fx-plot fx-output">
+    <span class="fx-photo fx-algae"></span>
+    <span class="fx-sentence"><small><span class="fx-num">03　</span>Add the algae estimate</small><strong>How long was it in the water?</strong><span>The boat camera shows 20.4% coverage in this example. A neural network would combine it with water temperature and quality to estimate time in water.</span></span>
+   </button>
+  </div>
+  <p id="fx-mobile" aria-live="polite"></p>
+  <div class="fx-board">
+   <div class="fx-plot" id="fx-plot">
+    <svg id="fx-map" role="img" aria-label="Simulated backtracking off Nanhui, Shanghai" viewBox="0 0 880 442">
+     <defs>
+      <linearGradient id="fx-water" x1="0" y1="0" x2=".82" y2="1"><stop stop-color="#065c68"/><stop offset=".42" stop-color="#093b4b"/><stop offset="1" stop-color="#041e30"/></linearGradient>
+      <linearGradient id="fx-land" x1=".3" y1="0" x2=".8" y2="1"><stop stop-color="#185157"/><stop offset="1" stop-color="#287570"/></linearGradient>
+      <pattern id="fx-mesh" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#c6edff" stroke-width="1.2" opacity=".10" fill="none"/></pattern>
+      <filter id="fx-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+      <clipPath id="fx-seaClip"><path id="fx-seaShape"/></clipPath>
+     </defs>
+     <path d="M0 0H880V442H0Z" fill="url(#fx-water)"/>
+     <g id="fx-depth"></g>
+     <g id="fx-flow" clip-path="url(#fx-seaClip)"></g>
+     <path id="fx-coast" fill="url(#fx-land)" stroke="#7cc7b7" stroke-width="2"/>
+     <path d="M0 0H880V442H0Z" fill="url(#fx-mesh)"/>
+     <g id="fx-traces" clip-path="url(#fx-seaClip)"></g>
+     <g id="fx-labels"></g>
+     <g class="fx-place"><text x="34" y="47">Nanhui, Shanghai</text>
+      <text x="34" y="81">SIMULATED ROUTES</text></g>
+     <g transform="translate(826 44)" fill="#def5ee"><path d="M0 -14L9 9 0 4 -9 9Z"/><text x="0" y="35" text-anchor="middle" font-size="19">N</text></g>
+    </svg>
+    <a class="fx-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+   </div>
+   <div class="fx-output" aria-live="polite" aria-atomic="true" id="fx-output">
+    <div class="fx-tag"><span id="fx-kind"></span><span id="fx-ref"></span></div>
+    <h3 id="fx-title"></h3><p id="fx-detail"></p>
+   </div>
+  </div>
+ </div>
+ <div class="fx-foot"><span>The paths and 10-day estimate illustrate the method. A field team would check the proposed shoreline against tide records and local debris.</span><a href="#lab">Explore the particle model　→</a></div>
 </div></section>
 
 <section class="lab" id="lab"><div class="wrap">
@@ -165,7 +217,12 @@
 </div></section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#home"><img src="assets/logo.svg" width="40" height="40" alt="">LitterTrace</a><div>Conrad Challenge   /   Energy & Environment</div><a href="#home">Back to top</a></div></footer>
+<footer><div class="wrap lt-footer">
+<div class="lt-identity"><a class="brand" href="#home" aria-label="LitterTrace"><img class="lt-sign" src="assets/logo.svg?v=11" width="43" height="39" alt=""><img class="lt-name" src="assets/wordmark.svg" width="151" height="23" alt="LitterTrace"></a><span>Conrad Challenge　/　Energy &amp; Environment</span></div>
+<a class="lt-contact" href="mailto:rhr_fly@163.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span><small>Contact the team</small><strong>rhr_fly@163.com</strong></span></a>
+<a class="lt-top" href="#home">Back to top<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+</div></footer>
 <dialog id="full" aria-label="Image viewer"><div><span></span><button aria-label="Close">×</button></div><img alt=""></dialog>
-<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=9"></script><script src="controller.js"></script>
+<script src="assets/lab/data.js"></script><script src="tracks.js"></script><script src="shore.js"></script><script src="plot.js"></script><script src="app.js?v=9"></script><script src="patrol.js?v=10"></script><script src="controller.js"></script>
+<script src="fusion.js?v=1"></script>
 </body></html>

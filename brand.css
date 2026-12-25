@@ -1,0 +1,41 @@
+/* Horizontal LitterTrace lockup */
+header .brand,footer .brand{display:inline-flex;align-items:center;flex-shrink:0;gap:10px;line-height:1}
+.brand img.lt-sign{width:43px;height:auto}
+.brand img.lt-name{width:151px;height:auto}
+footer .wrap.lt-footer{display:flex;align-items:center;justify-content:space-between;gap:30px;border-top:1px solid #31535e;padding-top:36px}
+.lt-identity{display:flex;align-items:flex-start;flex-direction:column;gap:12px}
+.lt-identity span{font-size:.91rem;color:#b8cfd6}
+.lt-contact{display:flex;align-items:center;gap:15px}
+.lt-contact>svg{border:1px solid #37626a;border-radius:50%;width:49px;height:49px;padding:12px;color:#56f4ce}
+.lt-contact span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lt-contact small{font-size:.81rem;color:#b6d1d7;letter-spacing:.045em}
+.lt-contact strong{font:650 1.18rem/1.42 var(--sans);color:var(--mint)}
+.lt-contact:hover strong{text-decoration:underline;text-underline-offset:5px}
+.lt-top{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-size:.94rem}
+.lt-top svg{width:17px;height:17px}
+@media(max-width:1140px){
+ header .brand{gap:8px}
+ header .brand img.lt-sign{width:37px}
+ header .brand img.lt-name{width:132px}
+}
+@media(max-width:760px){
+ header .brand{gap:7px}
+ header .brand img.lt-sign{width:33px}
+ header .brand img.lt-name{width:119px}
+ footer .wrap.lt-footer{flex-direction:column;gap:24px;padding-top:32px}
+ .lt-identity{align-items:center}
+ .lt-contact{gap:11px}
+ .lt-contact>svg{width:42px;height:42px;padding:10px}
+ .lt-contact strong{font-size:1.09rem}
+}
+@media(max-width:420px){
+ header .brand{gap:6px}
+ header .brand img.lt-sign{width:30px}
+ header .brand img.lt-name{width:107px}
+}
+@media(max-width:365px){
+ header .brand img.lt-sign{width:27px}
+ header .brand img.lt-name{width:95px}
+ .bar .tools{gap:7px}
+ .bar .tools .patrol-link{padding-inline:5px!important}
+}

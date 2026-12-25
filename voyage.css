@@ -201,28 +201,13 @@ footer .wrap{border-top:1px solid #30505b;padding-top:32px}
 #chapters button i{font:600 .83rem var(--sans);letter-spacing:.05em;color:#506874}
 #chapters button:is(:hover,[aria-pressed=true]){color:var(--teal);border-color:#00967e;background:linear-gradient(#d6f4eb,transparent)}
 #chapters button[aria-pressed=true] i{color:var(--teal)}
-#chapters button.passed{border-color:#8edbcc}
 .missionBody{display:grid;grid-template-columns:1.88fr 1fr;gap:4%;align-items:center}
 #theater{background:var(--navy);border-radius:17px;color:#fff;overflow:hidden;box-shadow:0 12px 35px #001d2c14;min-width:0}
 .patFrame{position:relative;width:100%;aspect-ratio:16/9}
 #scope{width:100%;height:100%;display:block}
-#transport,#transport button,#launchPatrol,.patSample,.patLinks,#layerSwitch{display:flex;align-items:center}
-#transport{padding:7px 17px;gap:14px}
-#transport button{width:36px;height:40px;justify-content:center;flex-shrink:0;color:var(--mint)}
-#transport #expandPatrol{color:#fff}
-#transport button:hover{color:var(--gold)}
-#transport button svg{width:22px;height:22px}
-#launchPatrol{gap:10px;position:absolute;bottom:7%;left:50%;transform:translateX(-50%);padding:13px 26px;border-radius:50px;background:var(--mint);color:var(--ink);font-size:1.05rem;line-height:1.6;font-weight:750;white-space:nowrap;box-shadow:0 5px 25px #02182666}
-#launchPatrol:hover{background:#aeffec}
+.patSample,#layerSwitch{display:flex;align-items:center}
 #lag{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#031722c4;padding:.5rem 1rem;font-size:1rem;border-radius:12px;color:white;white-space:nowrap}
-#scrub{flex:1;min-width:0;width:100%;height:27px;border:0;margin:0;cursor:ew-resize;appearance:none;accent-color:var(--mint);background:linear-gradient(to right,var(--mint) var(--played),#39565f var(--played)) no-repeat center/100% 4px}
-#scrub::-webkit-slider-thumb{appearance:none;background:var(--mint);width:14px;height:14px;border-radius:50%}
-#scrub::-moz-range-thumb{background:var(--mint);width:14px;height:14px;border-radius:50%;border:0}
-#runtime{font:600 .86rem var(--sans);color:#d7e6ed;white-space:nowrap;font-variant-numeric:tabular-nums}
 #coastCredit{position:absolute;right:2%;bottom:1.8%;font-size:clamp(9px,.8vw,12px);color:#bed3d7}
-#theater.expanded{position:fixed;inset:0;z-index:100;display:grid;align-content:center;justify-items:center;border-radius:0;background:#02141c}
-.expanded .patFrame,.expanded #transport{width:min(100vw,calc((100dvh - 60px) * 16 / 9))}
-body.watching{overflow:hidden}
 .missionNotes{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:85%}
 #seq{font-size:.83rem;color:var(--teal);margin-bottom:12px}
 #stepTitle{font-size:clamp(1.55rem,2.1vw,2.25rem);letter-spacing:-.04em;line-height:1.18;text-wrap:balance}
@@ -233,11 +218,6 @@ body.watching{overflow:hidden}
 #layerSwitch button[aria-pressed=false]:hover{background:#dcf6ed}
 .patSample{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;justify-content:space-between;color:var(--grey);gap:12px;font-size:.95rem}
 #reading{font:750 1.13rem var(--head);color:var(--teal);font-variant-numeric:tabular-nums;text-align:right}
-.patLinks{gap:16px;font-size:1rem;font-weight:700;margin-top:16px}
-.patLinks #backStep{font-weight:500;border:1px solid #a3b9be;border-radius:100%;width:36px;height:36px;line-height:1}
-.patLinks #backStep:disabled{opacity:.4;cursor:default}
-.patLinks #toLab{margin-left:auto;color:var(--teal)}
-.patLinks button:enabled:hover,.patLinks #toLab:hover{color:var(--teal);text-decoration:underline}
 #takeaway{border-top:1px solid var(--line);padding:27px 0 0;margin-top:34px;display:grid;grid-template-columns:1fr .85fr;gap:5%;align-items:center}
 #takeaway p{font-size:.97rem;line-height:1.55;margin-top:7px}
 .errPair>div{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;padding-bottom:10px;font-size:.96rem}
@@ -252,9 +232,7 @@ body.watching{overflow:hidden}
  .missionNotes{gap:13px}
  #chapters button{gap:5px;font-size:.93rem}
  #layerSwitch button{font-size:.88rem;padding:6px 12px}
- #transport{padding:5px 12px;gap:10px}
  #explain{margin-top:10px}
- .patLinks{margin-top:12px}
  .patSample{padding:10px 0}
  #reading{font-size:1.02rem}
 }
@@ -275,16 +253,9 @@ body.watching{overflow:hidden}
  #chapters button{font-size:clamp(.65rem,2.64vw,.85rem);letter-spacing:-.015em}
  :lang(zh) #chapters button{font-size:.87rem}
  #chapters button i{font-size:.65rem}
- #launchPatrol{padding:8px 15px;font-size:.9rem;gap:5px}
- #launchPatrol svg{width:16px}
- #transport{gap:7px;padding:2px 8px}
- #transport button{width:29px}
- #transport button svg{width:18px}
  #theater{border-radius:12px}
- #runtime{font-size:.74rem}
  .missionTitle h2{font-size:1.93rem}
  #stepTitle{font-size:1.4rem}
- .patLinks{font-size:.93rem;gap:12px}
  .missionTitle{gap:12px;margin-bottom:20px}
  .missionNotes{gap:12px}
  #seq{font-size:.7rem}
@@ -295,10 +266,28 @@ body.watching{overflow:hidden}
 @media(max-width:365px){
  #chapters{gap:1px}
  #chapters button{font-size:clamp(.57rem,2.75vw,.64rem)}
- .patLinks{gap:9px}
 }
 @media(min-width:921px) and (max-height:800px){
  .trip{padding-top:58px}
  .missionTitle{margin-bottom:24px}
  #chapters{margin-bottom:14px}
+}
+.patScenes{min-width:0}
+#chapters{margin:19px 0 0;gap:5px}
+#chapters button{border-width:2px;padding:12px 0;gap:6px;font-size:.9rem}
+#chapters button i{font-size:.76rem}
+#toLab{display:inline-block;color:var(--teal);margin-top:12px;font-weight:700}
+.missionNotes{min-height:0;gap:27px;align-self:start;padding-top:4%}
+@media(max-width:1280px){
+ #chapters button{flex-direction:column;padding:9px 0;gap:3px;font-size:.85rem}
+}
+@media(max-width:920px){
+ .missionNotes{gap:14px;padding-top:0}
+ #chapters{margin-top:12px}
+}
+@media(max-width:550px){
+ #chapters{gap:2px}
+ #chapters button{font-size:clamp(.56rem,2.62vw,.8rem)}
+ #chapters button i{font-size:.64rem}
+ :lang(zh) #chapters button{font-size:.85rem}
 }

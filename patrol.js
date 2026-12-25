@@ -9,18 +9,16 @@ const mint='#65f3d3',gold='#ffca78',white='#f6fffe',pale='#b9d8de',ink='#062532'
 const clamp=t=>Math.max(0,Math.min(1,t)), frac=(t,a,b)=>clamp((t-a)/(b-a));
 function ease(t){let k=clamp(t);return k*k*(3-2*k)}
 const info=[
- [4,L('Aerial survey','空中巡查'),L('A wide view of the water','从空中搜索水面'),L('The quadcopter enters the survey area. Its onboard camera looks for small objects moving differently from the waves.','四旋翼无人机飞入巡查水域。机载云台转向水面，寻找随波漂动的可疑目标。'),L('Patrol area','巡查区域'),L('Nanhui, Shanghai','上海南汇近岸')],
- [4.6,L('Gimbal camera','云台相机'),L('Lock onto one bottle','锁定蓝盖瓶'),L('The camera closes in on a clear bottle. Its blue cap and crushed body help the operator confirm the same object across frames.','云台转动，画面切换到机载视角。相机放大目标，操作员根据蓝色瓶盖和凹陷瓶身确认是同一只瓶子。'),L('Target','目标编号'),'PET–01'],
+ [4,L('Aerial survey','空中巡查'),L('A wide view of the water','从空中搜索水面'),L('The quadcopter enters the survey area. Its onboard camera looks for small objects moving differently from the waves.','四旋翼无人机飞入巡查水域。机载相机从空中寻找随波漂动的可疑目标。'),L('Patrol area','巡查区域'),L('Nanhui, Shanghai','上海南汇近岸')],
+ [3.4,L('Aerial detection','空中识别'),L('Lock onto one bottle','锁定蓝盖瓶'),L('The camera closes in on a clear bottle. Its blue cap and crushed body help the operator confirm the same object across frames.','相机放大目标，操作员根据蓝色瓶盖和凹陷瓶身确认是同一只瓶子。'),L('Target','目标编号'),'PET–01'],
  [5.8,L('Rotary release','转盘投放'),L('One boat drops through the base','转盘对位，单船入水'),L('The servo turns the opening beneath the selected bay. One solar boat clears the hatch, touches down and settles on the water.','舵机带动底盘旋转，投放口对准指定船舱。一艘太阳能跟踪船脱离舱口，落水后恢复平稳。'),L('Release sequence','投放状态'),''],
  [6.8,L('Tracking','目标跟踪'),L('Two tracks, one target','从船位推算瓶子的位置'),L('The boat changes heading to follow the bottle. Its GPS gives the green track. The camera adds bearing and distance to estimate the gold track.','瓶子随水流漂移，小船调整航向跟随。绿色轨迹来自船载 GPS，结合相机估算的相对方位和距离，得到金色的瓶子轨迹。'),L('Animation frames','模拟跟踪帧'),''],
  [5.4,L('Surface analysis','藻类识别'),L('Trace the patches of algae','沿瓶身识别附着斑块'),L('Scan the bottle’s lower edge and base. The mask picks out green patches within the visible plastic, excluding the blue cap and surrounding water.','扫描瓶底和下沿的绿色斑块，避开蓝色瓶盖和周围水面。用标记区域的像素数除以可见瓶身的像素数，得到示例覆盖率。'),L('Sample coverage','示例覆盖率'),data.coverage+'%'],
  [5.6,L('Neural network','神经网络估时'),L('How long in the water?','累计浸水了多久？'),L('The proposed network combines algae coverage, water temperature and water quality. We use the film’s 10-day example here. The model still needs local calibration.','模型把藻类覆盖率、水温和水质一起输入神经网络，估算累计浸水时间。这里沿用视频的 10 天假设，实际预测还需当地样本校准。'),L('Example estimate','案例估时'),''],
  [8.8,L('Source comparison','位置修正'),L('Is the first shore contact the source?','第一次触岸就是源头吗？'),L('Without timing, the search stops at A after only hours. The 10-day clue suggests earlier stranding and refloating. In this simulation, C becomes a candidate to check.','不加估时，回溯几小时就在 A 点触岸。若累计浸水约 10 天，瓶子可能曾搁浅又被潮水带走。继续回推，C 岸段成为优先核查的候选位置。'),L('Candidate shore','候选岸段'),'']
 ];
-const start=[0]; for(const s of info)start.push(start.at(-1)+s[0]);
-const duration=start.at(-1),clock=$('#scrub');clock.max=duration;
-let position=0, running=false, finished=false, active=-1, playId=0, prev=0, touched=false;
-let maskView=-1, sourceView=-1, pending=false, waitingSince=0, awake=false;
+let active=-1, elapsed=0, running=false, prev=0, playId=0;
+let maskView=-1, sourceView=-1, pending=false, waitingSince=0;
 const images=new Map(), path='assets/patrol/';
 function bitmap(name){
  if(!images.has(name)){
@@ -40,7 +38,7 @@ function need(name){
  const im=bitmap(name);
  if(im.complete && im.naturalWidth)return im;
  if(!im.complete)pending=true;
- else {c.fillStyle=ink;c.fillRect(0,0,960,540);txt(L('Could not load this scene. Try replay.','画面未载入，请重播。'),480,254,26,white,'center')}
+ else {c.fillStyle=ink;c.fillRect(0,0,960,540);txt(L('Select the step again to reload.','请重新选择此环节。'),480,254,26,white,'center')}
  return null
 }
 function sequence(name,n,r){
@@ -54,7 +52,7 @@ function sequence(name,n,r){
  return frame
 }
 function preload(i){
- const list=[['sky0','sky1'],['eye0','seek0'],['bay','drop0','wet0'],['drift0','drift1'],['near0','inspect','segmented'],[],[]];
+ const list=[['sky0','sky1'],['seek0','seek1'],['bay','drop0','wet0'],['drift0','drift1'],['near0','inspect','segmented'],[],[]];
  (list[i]||[]).forEach(bitmap)
 }
 function txt(str,x,y,size=24,col=white,align='left',weight=650){
@@ -98,8 +96,7 @@ function label(s,x,y,col=white,size=23){
  box(x-14,y-22,w+28,44);txt(s,x,y,size,col)
 }
 function find(t){
- if(t<1.26){sequence('eye',1,t/1.26);caption(L('Onboard camera · prototype','实机云台 · 转向'),1);return}
- const r=frac(t,1.26,4.6),f=sequence('seek',3,r);
+ const r=clamp(t/3.4),f=sequence('seek',3,r);
  const [a,b,s]=data.detect[f],x=a/2,y=b/2,w=s*.54+260*(1-ease(r*2.6));
  const locked=r>.44;
  if(!locked){
@@ -253,40 +250,24 @@ const render=[
  t=>{sequence('sky',4,t/4);caption(L('Nanhui · flight simulation','南汇近岸 · 模拟巡航'),0)},
  find,deploy,chase,algae,network,shoreScene
 ];
-const playIcon='<svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></svg>';
-const stopIcon='<svg viewBox="0 0 24 24"><path stroke-width="3.7" d="M8 5v14m8-14v14"/></svg>';
-const retryIcon='<svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 .6 6M3 4v6h6"/></svg>';
-function sync(){
- const btn=$('#patrol');
- const title=running?L('Pause','暂停巡检'):finished?L('Replay','重新巡检'):touched?L('Resume','继续巡检'):L('Start patrol','开始巡检');
- btn.innerHTML=running?stopIcon:finished?retryIcon:playIcon;
- btn.title=title;btn.setAttribute('aria-label',title);
- $('#launchPatrol').hidden=touched;
-}
 function chapter(i){
  active=i;
- chapters.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('passed',j<i)});
+ chapters.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j)});
  const [,tag,title,note,indicator]=info[i];
  $('#seq').textContent='0'+(i+1)+'   /   '+tag;
  $('#stepTitle').textContent=title;$('#explain').textContent=note;
  frames.setAttribute('aria-label',title+' · '+note);
  $('#indicator').textContent=indicator;
- $('#nextFrame').hidden=i===6;$('#backStep').disabled=i===0;
- $('#restart').hidden=$('#toLab').hidden=$('#takeaway').hidden=$('#coastCredit').hidden=i!==6;
+ $('#toLab').hidden=$('#takeaway').hidden=$('#coastCredit').hidden=i!==6;
  $('#layerSwitch').hidden=i!==4&&i!==6;
  if(i===6||i===4){
   const names=i===6?[L('No timing','不加估时'),L('With timing','加入估时')]:[L('Original','原图'),L('Algae mask','藻类标记')];
   controls.forEach((b,k)=>b.textContent=names[k])
  }
- if(touched){preload(i);preload(i+1)}
+ preload(i);
 }
-function timecode(v){return '0:'+String(Math.floor(v+.001)).padStart(2,'0')}
 function redraw(){
- const i=Math.min(info.length-1,start.findLastIndex(x=>x<=position+.00001));
- if(i!==active)chapter(i);
- const t=position-start[i];
- clock.value=position;clock.style.setProperty('--played',(position/duration*100)+'%');
- $('#runtime').textContent=timecode(position)+' / '+timecode(duration);
+ const i=active,t=elapsed;
  let read=info[i][5];
  if(i===2)read=t<2.75?L('Indexing','转盘对位'):t<4.16?L('Releasing','脱离舱口'):L('Splashdown','落水');
  if(i===3)read=String(1+Math.floor(95*t/6.8)).padStart(2,'0')+' / 96';
@@ -298,8 +279,7 @@ function redraw(){
  }
  $('#reading').textContent=read;
  pending=false;c.save();c.setTransform(1.4,0,0,1.4,0,0);c.lineCap='round';c.lineJoin='round';
- if(!touched){sequence('sky',4,.86);caption(L('Nanhui · flight simulation','南汇近岸 · 模拟巡航'),0)}
- else render[i](t);
+ render[i](t);
  c.restore();
  if(pending){
   waitingSince=waitingSince||performance.now();
@@ -308,63 +288,32 @@ function redraw(){
 }
 function tick(now){
  if(!running)return;
- if(!pending)position=Math.min(duration,position+Math.min(.12,Math.max(0,(now-prev)/1000)));
- prev=now;redraw();
- if(position>=duration&&!pending){finished=true;pause();return}
+ const limit=info[active][0];
+ if(!pending)elapsed=Math.min(limit,elapsed+Math.max(0,Math.min(.12,(now-prev)/1000)));
+ prev=now;
+ redraw();
+ if(elapsed===limit&&!pending){running=false;return}
  playId=requestAnimationFrame(tick)
 }
-function pause(){running=false;cancelAnimationFrame(playId);sync()}
-function run(from){
+function selectStep(index){
  cancelAnimationFrame(playId);
- if(from!==undefined)position=from;
- touched=true;running=true;finished=false;
  maskView=sourceView=-1;
- if(position===0)preload(0);redraw();sync();prev=performance.now();playId=requestAnimationFrame(tick)
+ elapsed=0;running=true;chapter(index);redraw();
+ prev=performance.now();playId=requestAnimationFrame(tick)
 }
-function launch(){run(0);$('#mission').scrollIntoView({block:'start'})}
-$('#launchPatrol').onclick=launch;
-$('[data-start]').onclick=()=>{$('#mission').scrollIntoView({block:'start'});run(0)};
-$('#patrol').onclick=()=>running?pause():run(finished?0:undefined);
-chapters.forEach((btn,i)=>btn.onclick=()=>run(start[i]));
-$('#nextFrame').onclick=()=>run(start[Math.min(active+1,6)]);
-$('#backStep').onclick=()=>run(start[Math.max(0,active-1)]);
-$('#restart').onclick=launch;
-let resume=false;
-clock.addEventListener('pointerdown',()=>{resume=running;pause()});
-clock.addEventListener('input',()=>{
- touched=true;maskView=sourceView=-1;position=Number(clock.value);
- finished=position>=duration;pause();redraw()
+chapters.forEach((btn,i)=>btn.onclick=()=>{
+ intro.disconnect();selectStep(i);
+ if(monitor.getBoundingClientRect().top<65)monitor.scrollIntoView({block:'center'});
 });
-clock.addEventListener('change',()=>{if(resume&&!finished)run();resume=false});
-clock.addEventListener('pointercancel',()=>{resume=false});
-clock.addEventListener('pointerup',()=>{if(resume&&!finished)run();resume=false});
 controls.forEach((b,k)=>b.onclick=()=>{
- finished=false;
- if(active===4){position=start[4]+4.4;maskView=k}
- if(active===6){position=start[6]+(k?8.5:2.8);sourceView=k;finished=k===1}
- pause();redraw()
+ cancelAnimationFrame(playId);running=false;
+ if(active===4){elapsed=4.5;maskView=k}
+ if(active===6){elapsed=k?8.5:2.8;sourceView=k}
+ redraw()
 });
-function expand(){
- const big=monitor.classList.toggle('expanded');
- document.body.classList.toggle('watching',big);
- const btn=$('#expandPatrol');
- btn.setAttribute('aria-label',big?L('Close large view','退出放大'):L('Expand scene','放大画面'));
- btn.setAttribute('aria-pressed',big);
- btn.innerHTML=big?'<svg viewBox="0 0 24 24"><path d="M5 5 19 19 M5 19 19 5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 3H3V8 M16 3H21V8 M8 21H21V16 M16 21H21V16"/></svg>';
- if(!big)monitor.scrollIntoView({block:'nearest'})
-}
-$('#expandPatrol').onclick=expand;
-document.addEventListener('keydown',e=>{
- if(monitor.classList.contains('expanded')){
-  if(e.key==='Escape')expand();
-  if(e.code==='Space' && !e.target.matches('button,input')){e.preventDefault();$('#patrol').click()}
-  if(e.key==='Tab'){
-   const buttons=all('#theater button:not([hidden]), #scrub, #coastCredit:not([hidden])');
-   if(e.shiftKey&&e.target===buttons[0]||!e.shiftKey&&e.target===buttons.at(-1)){e.preventDefault();buttons[e.shiftKey?buttons.length-1:0].focus()}
-  }
- }
-});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
-new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!awake){awake=true;preload(0);bitmap('sky2')}} ,{rootMargin:'340px'}).observe(monitor);
-sync();redraw()
+chapter(0);elapsed=3.46;redraw();
+const intro=new IntersectionObserver(entries=>{
+ if(entries[0].isIntersecting){intro.disconnect();selectStep(0)}
+},{threshold:.35});
+intro.observe(monitor);
 })();

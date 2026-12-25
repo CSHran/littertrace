@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" fill="none"><path fill="#65f3d3" d="M2 19Q12 3 29 10L39 14Q45 17 51 11Q44 27 27 19L19 16Q11 13 2 19Z"/><path fill="#42d9cf" d="M1 29Q10 14 27 22L35 25Q43 28 51 21Q42 38 25 30L17 27Q10 24 1 29Z"/><path fill="#8df5d8" d="M1 39Q9 25 25 33Q39 40 47 34Q38 47 24 41L15 37Q9 35 1 39Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="630 175 412 370">
+  <title>LitterTrace</title>
+  <defs>
+    <linearGradient id="mint" x2="0.75" y2="1">
+      <stop stop-color="#50f5c9"/><stop offset="1" stop-color="#4af4c5"/>
+    </linearGradient>
+    <linearGradient id="cyan" x2=".7" y2="1">
+      <stop stop-color="#0ac4fb"/><stop offset="1" stop-color="#09bff4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#mint)" d="M710 537C659 498 633 441 633 377C633 265 725 178 837 178C878 178 914 190 946 208Q926 203 898 202C864 202 854 239 882 255C845 265 757 278 758 317C759 357 846 358 847 400C850 455 705 466 710 537Z"/>
+  <path fill="url(#cyan)" d="M898 202Q928 202 944 207C1001 241 1039 305 1039 377C1039 445 1008 503 959 541C904 517 909 483 930 445C949 406 937 379 886 357C859 344 816 337 816 311C816 289 850 279 884 269C905 263 930 256 930 230C930 214 915 202 898 202Z"/>
+  <ellipse fill="url(#mint)" cx="897.5" cy="229.8" rx="15.4" ry="14.8"/>
+</svg>
