@@ -45,8 +45,6 @@
 .source-grid p a{display:inline}
 .source-grid a:hover{color:#fff;text-decoration-color:var(--mint)}
 .sources[open] .source-grid p{padding-bottom:12px}
-.sources[open] .data-note{border-top:1px solid var(--line);font-size:.93rem;padding-block:20px}
-.data-note strong{color:white}
 @media(min-width:961px) and (max-width:1300px){
  .bar nav{gap:1.65vw;font-size:.91rem;white-space:nowrap}
  .bar{gap:15px}

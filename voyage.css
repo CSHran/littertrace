@@ -33,13 +33,11 @@
 .enlarge:after{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(transparent,#001723c9)}
 .enlarge span,.enlarge b{position:absolute;bottom:6%;z-index:1;left:5%;font-weight:600;font-size:.99rem}
 .enlarge b{left:auto;right:5%;border:1px solid #fff9;width:34px;line-height:32px;text-align:center;border-radius:50%;font-size:1.1rem}
-.finding{display:grid;grid-template-columns:1fr 1.7fr 1.36fr;gap:4%;align-items:start;margin-top:32px}
+.finding{display:grid;grid-template-columns:1fr 2.5fr;gap:4%;align-items:start;margin-top:32px}
 .finding .cap{display:block;font-size:.76rem}
 .finding strong{display:block;letter-spacing:-.05em;font:800 clamp(1.7rem,2.75vw,3.25rem)/1.4 var(--head);color:var(--teal);margin-top:6px}
 .finding h3{font-size:1.28rem}
 .finding p{margin-top:8px;font-size:1rem}
-.limit{border-left:1px solid var(--line);padding-left:9%;font-size:.94rem}
-.limit p{font-size:.91rem}
 .plan,.scenario{background:var(--navy);--grey:#bfd3d8;color:white;--teal:var(--mint);--line:#30505b}
 .plan{background:radial-gradient(ellipse at 72% 35%,#0b3842 0%,#041c29 76%)}
 .plans{grid-template-columns:1fr .98fr;gap:6%}
@@ -73,7 +71,7 @@ footer .wrap{border-top:1px solid #30505b;padding-top:32px}
 
 
  .plans{grid-template-columns:.84fr 1fr;gap:4%}
- .finding{gap:3%;grid-template-columns:1fr 1.48fr 1.35fr}
+ .finding{gap:3%;grid-template-columns:1fr 2fr}
  .tools .ghost{padding:8px 10px;font-size:.88rem}
  .bar nav{gap:16px;font-size:.9rem}
  .voy-head h2{font-size:2.4rem}
@@ -123,7 +121,6 @@ footer .wrap{border-top:1px solid #30505b;padding-top:32px}
  .enlarge b{font-size:.9rem;width:24px;line-height:22px}
  .finding{grid-template-columns:auto 1fr;gap:17px 7%;margin-top:22px}
  .finding .cap{font-size:.68rem;letter-spacing:.08em;max-width:120px}
- .finding .limit{grid-column:1/-1;border-left:none;border-top:1px solid var(--line);padding:14px 0 0}
  .finding h3{font-size:1.12rem}
  .finding p{font-size:.92rem}
  .benchmark{margin-top:2rem;padding-top:2rem}

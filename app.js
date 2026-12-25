@@ -37,7 +37,6 @@ picks.forEach((btn,i)=>btn.onclick=()=>{
  });
  $('#age').textContent=cn?'约 '+days+' 天':'≈ '+days+' days';
  $('#growth').textContent=what;$('#observation').textContent=why;
- $('#origin').textContent=i===0?T('Pitch film · concept frames','项目视频 · 概念画面'):T('AI-generated comparison','AI 生成 · 模拟对照');
 });
 picks[0].click();
 const full=$('#full');
